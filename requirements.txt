@@ -1,0 +1,11 @@
+# Python build dependencies
+cairosvg>=2.7          # fig5 (hand-built SVG) PNG rendering
+#
+# System dependency (NOT pip-installable):
+#   graphviz  -> provides the `dot` command used by fig1-4 and fig6
+#     macOS:   brew install graphviz
+#     Ubuntu:  sudo apt-get install graphviz
+#
+# Optional, for visual QA only:
+#   Pillow             # crop/inspect rendered PNGs
+#   playwright         # real-browser screenshot tests  (python -m playwright install chromium)

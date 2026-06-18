@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leverage, not frontier — A multi-actor systems analysis of Brazil in the global AI order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#22272e; --soft:#4a525b; --faint:#727a82; --paper:#fcfcfa;
+  --line:#e4e2da; --line-d:#22272e;
+  --green:#2f6f4f; --green-d:#23593f; --ochre:#9c6b1e; --blue:#36527d; --red:#b3402f;
+  --green-fill:#eef5f0; --ochre-fill:#f7efe0; --blue-fill:#eef2f8;
+  --serif:"Spectral","Charter",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:18px; line-height:1.62;
+  font-feature-settings:"onum" 1,"pnum" 1;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.col{max-width:760px;margin:0 auto}
+/* ---- header ---- */
+header.masthead{padding:64px 0 30px;border-bottom:2px solid var(--line-d)}
+.eyebrow{font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--green);margin:0 0 18px}
+h1.title{font-family:var(--sans);font-weight:700;font-size:46px;line-height:1.04;
+  letter-spacing:-.018em;margin:0 0 10px}
+h1.title .sub{display:block;font-weight:500;font-size:23px;line-height:1.22;
+  color:var(--soft);letter-spacing:-.01em;margin-top:14px}
+.byline{font-family:var(--sans);font-size:14.5px;color:var(--faint);margin-top:22px}
+.byline b{color:var(--ink);font-weight:600}
+.abstract{margin:26px auto 0;max-width:760px;font-size:17px;color:var(--soft);
+  border-left:3px solid var(--green);padding:4px 0 4px 20px}
+.abstract b{color:var(--ink);font-weight:600}
+/* ---- sections ---- */
+main{padding:6px 0 40px}
+section{padding:38px 0 4px}
+h2{font-family:var(--sans);font-weight:700;font-size:25px;letter-spacing:-.01em;
+  line-height:1.16;margin:18px 0 4px;display:flex;gap:16px;align-items:baseline}
+h2 .num{color:var(--green);font-variant-numeric:tabular-nums;
+  border-bottom:none;flex:none;min-width:1.4em}
+h3{font-family:var(--sans);font-weight:600;font-size:18px;color:var(--ink);
+  margin:30px 0 2px;letter-spacing:-.005em}
+h3 .num{color:var(--ochre);font-weight:600;margin-right:.5em;font-variant-numeric:tabular-nums}
+p{margin:14px 0}
+.lead{font-size:19px}
+a{color:var(--green-d);text-decoration:none;border-bottom:1px solid #cdd8d1}
+strong{font-weight:600}
+em.term{font-style:italic;color:var(--ink)}
+sup.ref{font-family:var(--sans);font-size:.66em;font-weight:600;color:var(--green-d);
+  line-height:0;vertical-align:super}
+sup.ref a{border:none;color:inherit}
+ul.tight{margin:12px 0;padding-left:1.1em}
+ul.tight li{margin:7px 0}
+.anchor{font-family:var(--sans);font-size:12.5px;color:var(--ochre);font-weight:500}
+.anchorcell{color:var(--ochre);font-size:12px;line-height:1.35}
+main a[href^="http"],.refs a[href^="http"]{color:var(--green-d);text-decoration:none;border-bottom:1px solid rgba(47,111,79,.4)}
+main a[href^="http"]:hover,.refs a[href^="http"]:hover{border-bottom-color:var(--green-d)}
+.zoomcb{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+.figbox{position:relative;display:block;cursor:zoom-in}
+.figbox:hover::after{content:"Click to enlarge";position:absolute;top:8px;right:8px;background:rgba(34,39,46,.82);color:#fff;font-family:var(--sans);font-size:11px;line-height:1;padding:4px 7px;border-radius:4px;pointer-events:none}
+.zoomcb:checked + .figbox{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;padding:24px;background:rgba(20,24,28,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out;box-shadow:none;max-width:none;overflow:auto}
+.zoomcb:checked + .figbox svg{width:auto;height:auto;max-width:94vw;max-height:90vh;background:#fff;padding:14px;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.zoomcb:checked + .figbox::after{content:"\00d7";position:fixed;top:10px;right:22px;color:#fff;font-family:var(--sans);font-size:30px;line-height:1;background:none;padding:0;border-radius:0}
+.appxmeta{font-family:var(--sans);font-size:12.5px;color:var(--soft);margin:0 0 6px}
+#appendix h3{font-family:var(--sans);font-size:15px;color:var(--ink);margin:22px 0 2px;border-top:1px solid var(--line);padding-top:14px}
+.callout{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--soft);
+  background:#f6f5f0;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:22px 0}
+.callout b{color:var(--ink);font-weight:600}
+.problemstmt{font-family:var(--serif);font-size:19px;font-style:italic;color:var(--ink);
+  background:var(--green-fill);border:1px solid #d6e6dd;border-left:4px solid var(--green);
+  border-radius:6px;padding:16px 22px;margin:20px 0}
+/* ---- figures ---- */
+figure{margin:30px 0 14px}
+figure.wide{width:min(94vw,1140px);margin-left:calc(50% - min(47vw,570px))}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:18px 16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.figbox svg{display:block;width:100%;height:auto;max-height:none}
+figcaption{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--soft);
+  text-align:center;margin:12px auto 0;max-width:760px}
+figcaption b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;
+  font-family:var(--sans);font-size:12.5px;color:var(--soft);margin:10px auto 0;max-width:820px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1.5px solid}
+.sw.green{background:var(--green-fill);border-color:var(--green)}
+.sw.ochre{background:var(--ochre-fill);border-color:var(--ochre)}
+.sw.blue{background:var(--blue-fill);border-color:var(--blue);border-style:dashed}
+.sw.white{background:#fff;border-color:#3a414a}
+.sw.teal{background:#d4e9ea;border-color:#1f6b73}
+.sw.steel{background:#dde6f1;border-color:#36527d}
+.sw.indigo{background:#e4dff0;border-color:#5b4b8a}
+.pm{font-weight:700}.pm.p{color:var(--green)}.pm.m{color:var(--red)}
+/* ---- tables ---- */
+.tablewrap{margin:26px 0 12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:13.5px;
+  line-height:1.4;color:var(--ink)}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:13.5px;
+  color:var(--soft);margin-bottom:10px}
+caption b{color:var(--ink);font-weight:600}
+thead th{font-weight:600;text-align:left;vertical-align:bottom;
+  border-top:1.8px solid var(--ink);border-bottom:1.3px solid var(--ink);
+  padding:8px 10px;background:#faf9f5}
+tbody td,tbody th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody th{font-weight:600;text-align:left;width:1%;white-space:nowrap}
+table:not(.matrix) tbody th{white-space:normal;width:auto;min-width:7.5em}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:1.8px solid var(--ink)}
+td.c,th.c{text-align:center}
+.score{font-weight:700;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.6em;text-align:center;white-space:nowrap}
+.s2p{color:#1f6f47}.sp{color:#3f8a63}.s0{color:#9aa0a6}.sm{color:#c2603f}.s2m{color:#a8331f}
+table.matrix td.c{font-size:14px}
+.notecol{color:var(--soft)}
+/* ---- references ---- */
+.refs{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--soft)}
+.refs ol{padding-left:0;list-style:none;counter-reset:r}
+.refs li{counter-increment:r;position:relative;padding:7px 0 7px 38px;border-bottom:1px solid var(--line)}
+.refs li::before{content:"["counter(r)"]";position:absolute;left:0;top:7px;
+  font-weight:600;color:var(--green-d)}
+.refs b{color:var(--ink);font-weight:600}
+footer{border-top:2px solid var(--line-d);margin-top:30px;padding:22px 0 70px;
+  font-family:var(--sans);font-size:12.5px;color:var(--faint)}
+hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
+/* ---- responsive ---- */
+@media(max-width:820px){
+  body{font-size:16.5px}
+  h1.title{font-size:34px}h1.title .sub{font-size:19px}
+  h2{font-size:21px}.wrap{padding:0 18px}
+}
+/* ---- print ---- */
+@media print{
+  @page{size:A4;margin:17mm 16mm}
+  body{background:#fff;font-size:10.4pt;line-height:1.42}
+  .wrap{max-width:none;padding:0}.col{max-width:none}
+  header.masthead{padding-top:0}
+  h1.title{font-size:26pt}h1.title .sub{font-size:13pt}
+  h2{font-size:15pt}h3{font-size:11.5pt}
+  figure,table,.problemstmt,.callout{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  section{padding-top:14px}
+  figure.wide{width:100%;margin-left:0;transform:none}
+  .figbox{box-shadow:none}
+  a{color:var(--ink);border:none}
+  sup.ref{color:var(--ink)}
+  .abstract{color:#333}
+  footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="col">
+    <p class="eyebrow">Working paper · Policy analysis of multi-actor systems</p>
+    <h1 class="title">Leverage, not frontier
+      <span class="sub">A multi-actor systems analysis of Brazil&rsquo;s position in the global AI order</span>
+    </h1>
+    <p class="byline"><b>Ettore Arpini</b> &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; Draft for discussion</p>
+    <p class="abstract">Brazil cannot win the frontier AI race, and should stop framing its strategy as if it could. It holds something else: an almost fully renewable grid, the largest niobium and second-largest rare-earth reserves on earth, a regulated market of continental scale, an activist judiciary, and a record of convening coalitions of countries outside the great powers. This paper treats the Brazilian federal government as the client and applies the Policy Analysis of Multi-Actor Systems framework<sup class="ref"><a href="#r2">2</a></sup> to a single question: how to convert those raw assets into negotiable leverage and coalition power. Brazil is the first case of a more general argument: outside the US&ndash;China frontier, the traditional middle powers and the supply-chain states that feed the AI stack gain more by coordinating than by racing alone. The diagnosis borrows the move that the Arq Foundation made for Europe<sup class="ref"><a href="#r1">1</a></sup> and re-registers it for a middle power outside the frontier &mdash; <b>agency through leverage and coalitions, not through a frontier programme Brazil cannot fund.</b></p>
+  </div>
+</header>
+
+<main class="col">
+
+<section id="intro">
+<p>The capability that matters most in AI is concentrating in two states. The United States and China hold the compute, the frontier labs and the capital behind them; everyone else largely consumes what they produce, on access they do not control. Concentration on that scale is its own risk. The worry is not only that a few firms and two governments set the terms of a general-purpose technology. It is that every other country inherits those terms: the prices, the rules, the choice of what gets built and for whom, with no seat where they are decided.</p>
+
+<p>A country outside that frontier has one realistic move. It will not win the race; the gap is measured in orders of magnitude and in a chip industry it does not have. What it can do is refuse to be a price-taker &mdash; by pooling leverage with states in the same position, and by writing multilateral rules before the terms harden. Middle powers are the states that rank below the great powers yet still shape outcomes through diplomatic, economic and multilateral weight; the category is contested, and it already stretches from Canada and South Korea to Brazil and Indonesia.<sup class="ref"><a href="#r36">36</a></sup> The coalition this paper has in mind is wider still. It includes those traditional middle powers, and it includes countries that are not middle powers by GDP or diplomacy yet hold a real stake in the AI stack: upstream, in energy, water, land, critical minerals and datacentre siting; in the middle and end layers, in model and application development; and on the demand side, in the large populations whose markets and data the frontier needs. A stake in the supply chain is leverage, wherever in the chain it sits. And the coalition is not only a bargaining bloc; it is a vehicle for peer-learning and cooperation among countries outside the frontier: shared compute and data, pooled safety research, regulatory approaches copied rather than reinvented.</p>
+
+<p>The <a href="https://www.arq.foundation/research/preparing-europe-for-transformative-ai">Arq Foundation</a> made a version of this case for Europe in June 2026: a continent that consumes frontier AI it does not control, holds roughly five percent of global compute against the United States&rsquo; near-eighty,<sup class="ref"><a href="#r21">21</a></sup> and keeps losing bargaining power unless it pools what leverage it has.<sup class="ref"><a href="#r1">1</a></sup> The argument is not specifically European. This paper is a first application of it to one country, Brazil, chosen because it sits at several points of the stack at once &mdash; minerals, clean energy, a continental market, a credible diplomatic network. One correction travels with it: where Arq writes in the register of frontier-catastrophic risk and European strategic autonomy, Brazil&rsquo;s politics responds to sovereignty, near-term harm and development. The structural logic is the same, and the method is built to travel. The same means&ndash;ends and actor analysis could be run for a coalition of these countries, traditional middle powers and supply-chain powers together.</p>
+
+<p>The client is the <b>Brazilian federal government</b>, taken at the level of the Presidency and the Casa Civil, which coordinates but does not command. That framing matters for the method: line ministries are not instruments of a unified actor but distinct actors with their own mandates, resources, and incentives. The Ministry of Science, Technology and Innovation (MCTI) owns the national AI plan and the supercomputing stock; Itamaraty owns multilateral reach; the economic bloc of MDIC, Fazenda, and BNDES owns the investment levers; the data-protection authority (ANPD) is slated to coordinate regulation it does not yet have the statute to enforce; and the Supreme Federal Court (STF) and the Superior Electoral Court (TSE) have become the country&rsquo;s de facto technology regulators while Congress stalls.<sup class="ref"><a href="#r5">5</a>,<a href="#r16">16</a>,<a href="#r17">17</a></sup> The fragmentation is itself part of the problem to be analysed.</p>
+
+<h3>Brazil&rsquo;s national project, and where AI sits inside it</h3>
+<p>Brazil is not short of plans. In close succession the Lula government has published a four-year master plan (the PPA 2024&ndash;2027), a neo-industrial strategy to 2033 (Nova Ind&uacute;stria Brasil), an ecological-transformation plan run from the Finance Ministry, a climate plan with a binding emissions band, a R$1.7-trillion investment programme (Novo PAC), a decade-long science-and-technology strategy (ENCTI), the national AI plan (PBIA), and a datacentre-incentive regime (REDATA).<sup class="ref"><a href="#r23">23</a>,<a href="#r24">24</a>,<a href="#r25">25</a>,<a href="#r26">26</a>,<a href="#r27">27</a>,<a href="#r28">28</a></sup> Read together they cross-reference each other and converge on a recognisable project. Six macro-objectives recur, each anchored in named instruments:</p>
+
+<ul class="tight">
+<li><b>Neo-industrialization and productive sovereignty</b> &mdash; rebuild domestic capacity on green, digital, health and defense bases. <span class="anchor">NIB, ENCTI, Novo PAC, PPA Eixo II.</span></li>
+<li><b>Ecological transformation and just climate leadership</b> &mdash; reconcile growth with decarbonization. <span class="anchor">Plano Clima (59&ndash;67% cut by 2035, net-zero 2050), Plano de Transforma&ccedil;&atilde;o Ecol&oacute;gica, TFFF.</span><sup class="ref"><a href="#r25">25</a></sup></li>
+<li><b>Technological, digital and data sovereignty</b> &mdash; control over data, compute and critical technologies. <span class="anchor">PBIA, REDATA/PNDC, Nuvem Soberana, NIB Missions 4 &amp; 6.</span></li>
+<li><b>Social inclusion and the end of hunger and inequality</b> &mdash; the declared first priority. <span class="anchor">Brasil Sem Fome, Bolsa Fam&iacute;lia, Minha Casa Minha Vida, PPA Eixo I.</span><sup class="ref"><a href="#r29">29</a></sup></li>
+<li><b>Energy transition as a development asset</b> &mdash; leverage the clean matrix for industry and exports. <span class="anchor">PNE/PDE, Combust&iacute;vel do Futuro, the ~88% renewable grid.</span><sup class="ref"><a href="#r33">33</a></sup></li>
+<li><b>National sovereignty and an autonomous foreign policy</b> &mdash; strategic autonomy, multipolarity, middle-power leadership. <span class="anchor">Active non-alignment, G20/BRICS/COP30, critical-minerals policy.</span></li>
+</ul>
+
+<p>The strategy advances four of the six macro-objectives and is bounded by two. It advances technological, digital and data sovereignty, its home; neo-industrialisation, through AI-modernised industry; the energy transition, where the clean grid becomes a bargaining and export asset; and the autonomous foreign policy the coalition is built to serve. In the government&rsquo;s own framing the means map onto real instruments rather than inventing new ones. It collides with the other two, ecological transformation and social inclusion, wherever leverage is pursued by extraction. Mining the critical minerals that give Brazil its bargaining power means opening lithium and rare-earth frontiers in the Jequitinhonha valley and toward the Amazon, on Indigenous and quilombola land and scarce water;<sup class="ref"><a href="#r30">30</a>,<a href="#r31">31</a></sup> siting the datacentres that host sovereign compute means drawing energy and water the climate and water-security goals have already claimed.<sup class="ref"><a href="#r32">32</a></sup> The strategy is therefore bounded. It is worth pursuing only where it stays consistent with the emissions band, the territorial rights and the just-transition commitments Brazil has set itself. Section&nbsp;4 takes those conflicts up directly; criterion C6 carries them through the scoring. What this paper does not do is deliver the energy transition, end hunger, or run ecological transformation as ends in themselves: those are separate branches of the national project, and they enter here only as assets the strategy draws on or bounds it must respect.</p>
+
+<p>The analysis follows the sequence set out by Enserink and colleagues.<sup class="ref"><a href="#r2">2</a></sup> Section&nbsp;1 demarcates the problem through a means&ndash;ends analysis, selects a focal objective, and derives criteria. Section&nbsp;2 builds the system diagram. Section&nbsp;3 scores the policy options qualitatively and tests them against scenarios. Section&nbsp;4 surfaces the conflicts between the strategy and Brazil&rsquo;s other commitments, and the bounds they impose. Section&nbsp;5 turns to actors and institutions. Section&nbsp;6 integrates the views in a multi-actor system diagram. Section&nbsp;7 sketches how the same analysis would generalise to a middle-power coalition. Section&nbsp;8 reflects on the roles played and the limits of the exercise. An appendix sets out the axes of each national plan.</p>
+</section>
+
+<section id="s1">
+<h2><span class="num">1</span><span>Problem demarcation, objectives and criteria</span></h2>
+
+<h3><span class="num">1.1</span>Means&ndash;ends analysis and focal objective</h3>
+<p>The fundamental objective from which everything else hangs is a prosperous, sovereign, and secure future for Brazilians, and the national project&rsquo;s six macro-objectives serve it (Figure&nbsp;1). The branch this paper develops is technological, digital and data sovereignty, the objective of securing Brazil&rsquo;s agency over its AI-driven future. It decomposes into three means: building sovereign AI capacity, governing AI and containing its harms, and building international AI leverage and coalitions. The other five macro-objectives stay in the tree as context: three the strategy advances, two it must not set back.</p>
+
+<p>Selecting the focal objective is a choice, and it carries the argument. Building sovereign capacity at the frontier is the option Brazil is most tempted by and least able to afford. The flagship asset, the upgraded Santos Dumont supercomputer, reached 18.85 petaflops in 2025, the fastest research machine in Latin America.<sup class="ref"><a href="#r6">6</a></sup> A frontier training run is two orders of magnitude beyond it. The domestic chip programme collapsed with CEITEC, so there is no closing that gap soon. And the national AI plan&rsquo;s R$23&nbsp;billion is real money spread thin across five axes.<sup class="ref"><a href="#r3">3</a></sup> Governing harms is necessary, but it is already being done, and not by the client: the STF rewrote platform-liability law in 2025 and the TSE wrote some of the world&rsquo;s most detailed rules on electoral AI without waiting for a statute.<sup class="ref"><a href="#r16">16</a>,<a href="#r17">17</a></sup> What remains underexploited, and what Brazil is comparatively well placed to do, is to convert the assets it actually holds into leverage and to organise partners around it. That is the focal objective.</p>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf1" type="checkbox"><label class="figbox" for="zf1">{{FIG1}}</label>
+  <figcaption><b>Figure 1.</b> Means&ndash;ends diagram, rooted in the national project&rsquo;s six macro-objectives. Arrows read upward, from means to the ends they serve. Bold green marks the focal objective (technological, digital and data sovereignty) and the focal means (building international AI leverage and coalitions). Blue marks the macro-objectives the strategy advances; green fill marks the two it must not set back, ecological transformation and social inclusion, which enter the scoring as criterion C6. Only the AI-sovereignty objective is decomposed here; the other five are the national project&rsquo;s separate branches. The ochre line under each node names the Brazilian plan or instrument that houses it. M1&ndash;M5 are the policy options scored in Section&nbsp;3.</figcaption>
+</figure>
+
+<h3><span class="num">1.2</span>Focal means, side-effects and the problem statement</h3>
+<p>Five means serve the focal objective, each a distinct theory of how Brazil might generate leverage (Table&nbsp;I). Four are coalition- or asset-based; the fifth, autarky, is the deliberate foil &mdash; leverage through independence rather than through partners. Each carries a characteristic side-effect, and reading those side-effects together produces the problem statement.</p>
+
+<div class="tablewrap">
+<table>
+<caption><b>Table I.</b> The five focal means, the leverage logic of each, the principal side-effect that constrains it, and the Brazilian plan or instrument that already houses it.</caption>
+<thead>
+<tr><th style="width:3em">&nbsp;</th><th>Focal means</th><th>Leverage logic</th><th>Principal side-effect</th><th>Policy home</th></tr>
+</thead>
+<tbody>
+<tr><th>M1</th><td>Condition inbound capital on sovereignty terms</td><td>Trade market access and incentives (REDATA, mineral deals) for local-compute reserves, data residency, and technology transfer.</td><td class="notecol">Deters some investment at the margin; irritates investors and their home states.</td><td class="anchorcell">REDATA/PNDC · Pró-Minerais Estratégicos · PL 2780/2024 · BNDES</td></tr>
+<tr><th>M2</th><td>Lead a middle-power / outside-frontier coalition</td><td>Pool bargaining power so access cannot be revoked one capital at a time.</td><td class="notecol">A visible bloc invites great-power pressure and bilateral defection.</td><td class="anchorcell">Itamaraty · BRICS/G20 · active non-alignment</td></tr>
+<tr><th>M3</th><td>Build a TFFF-style AI capacity facility</td><td>Institutionalise the coalition through blended finance on the model Brazil just built for tropical forests.</td><td class="notecol">Brazil must seed it; fiscal exposure precedes returns.</td><td class="anchorcell">TFFF model · Fundo Clima · World Bank trustee</td></tr>
+<tr><th>M4</th><td>Wield market and judicial power over Big Tech</td><td>Convert regulatory and court authority over platforms into negotiating leverage.</td><td class="notecol">Directly provokes retaliation and deepens domestic governance fragmentation.</td><td class="anchorcell">Marco Civil/STF · TSE · PL 2338/2023</td></tr>
+<tr><th>M5</th><td>Pursue unilateral tech self-sufficiency (autarky)</td><td>Build a national stack so leverage comes from needing no one.</td><td class="notecol">Costly, slow, infeasible without chips; isolates Brazil from partners.</td><td class="anchorcell">NIB Mission 6 · CEITEC (defunct)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The side-effects share a shape. Every route to leverage either provokes the powers Brazil depends on, deepens the dependency it is trying to escape, or strains a domestic system that is already incoherent. That gives the problem statement.</p>
+
+<p class="problemstmt">How can the Brazilian federal government maximise its leverage and coalition power in the global AI order without provoking great-power retaliation, deepening technological dependency, fragmenting domestic governance, or compromising its own climate, territorial-rights and social commitments?</p>
+
+<h3><span class="num">1.3</span>Objectives tree, criteria and indicators</h3>
+<p>The problem statement names one objective to maximise and four conditions to respect. Adding coalition strength, which the statement folds into leverage but which the coalition logic of the case makes worth isolating, yields six criteria (Figure&nbsp;2). The sixth, C6, carries the fourth guard: it scores how far each option keeps faith with Brazil&rsquo;s own climate, territorial-rights and just-transition commitments, and is marked in green throughout as the bound the national project imposes. Scores express each option&rsquo;s contribution toward the <em class="term">desired</em> direction of a criterion, so a plus is always favourable &mdash; including for the criteria to be minimised, retaliation exposure (C3) and dependency (C4).</p>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf2" type="checkbox"><label class="figbox" for="zf2">{{FIG2}}</label>
+  <figcaption><b>Figure 2.</b> Objectives tree. The root objective decomposes into six criteria (C1&ndash;C6), each with an indicator shown in the boxes below. C6 (green) is the socio-environmental and sovereignty bound. Dashed links denote operationalisation, not causation.</figcaption>
+</figure>
+
+<ul class="tight">
+<li><b>C1 &mdash; Strategic leverage</b> (maximise). Indicator: share of inbound AI-infrastructure and critical-mineral capital placed under enforceable sovereignty conditions [% of CapEx], read alongside a qualitative leverage index.</li>
+<li><b>C2 &mdash; Coalition strength</b> (maximise). Indicator: number of states aligned in a Brazil-anchored AI bloc, weighted by the depth of their commitments.</li>
+<li><b>C3 &mdash; Retaliation exposure</b> (minimise). Indicator: trade and technology value exposed to coercion [US$&nbsp;bn at risk].</li>
+<li><b>C4 &mdash; Technological dependency</b> (minimise). Indicator: reliance on foreign-owned compute and frontier models [% of national stack].</li>
+<li><b>C5 &mdash; Governance coherence</b> (maximise). Indicator: number of overlapping AI authorities and conflicting mandates [count, inverse].</li>
+<li><b>C6 &mdash; Socio-environmental &amp; sovereignty integrity</b> (maximise). Indicator: consistency with the Plano Clima emissions band, ILO&nbsp;169 consultation and territorial rights, water-security limits, the just transition, and genuine (not nominal) sovereignty [composite, against named commitments].</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span class="num">2</span><span>System diagram</span></h2>
+<p>The system diagram (Figure&nbsp;3) connects the five means, on the left, to the six criteria, on the right, through the internal factors the client can influence and the external factors it cannot. External factors enter from the environment as dashed blue nodes: the intensity of US&ndash;China technology rivalry (X1), the pace of frontier AI progress and the compute demand it generates (X2), and global demand for critical minerals and clean energy (X3). The last is the quiet engine of the whole case &mdash; it is what gives Brazil&rsquo;s minerals and grid their bargaining value.<sup class="ref"><a href="#r7">7</a>,<a href="#r9">9</a>,<a href="#r11">11</a></sup> Two factors are drawn in green: mineral and datacentre expansion enlarge a socio-environmental footprint that erodes Brazil&rsquo;s socio-environmental licence, the chain that feeds C6.</p>
+
+<div class="legend">
+  <span><span class="sw white"></span> internal factor</span>
+  <span><span class="sw blue"></span> external factor</span>
+  <span><span class="sw" style="background:#eef5f0;border-color:#2f6f4f"></span> socio-environmental factor</span>
+  <span><span class="sw ochre"></span> criterion</span>
+  <span><span class="pm p">+</span> reinforcing relation</span>
+  <span><span class="pm m">&minus;</span> opposing relation</span>
+</div>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf3" type="checkbox"><label class="figbox" for="zf3">{{FIG3}}</label>
+  <figcaption><b>Figure 3.</b> System diagram. Signed arrows show the direction of influence; a plus means the factors move together, a minus that they move apart. The highlighted balancing loop between <b>coalition cohesion</b> and <b>great-power coercion</b> is the <b>accommodation trap</b> (see text). The two green nodes &mdash; <b>mining &amp; datacentre footprint</b> and <b>socio-environmental licence</b> &mdash; and criterion C6 trace the strategy&rsquo;s socio-environmental and sovereignty consequences.</figcaption>
+</figure>
+
+<p>Three structures in the diagram do most of the analytical work. The first is a balancing feedback loop, marked in red, which this paper names the <b>accommodation trap</b>. A more cohesive coalition raises Brazil&rsquo;s leverage, which makes the bloc more threatening, which raises great-power coercion, which fractures cohesion as members are picked off bilaterally. It is the dynamic Mark Carney named at Davos in 2026, when he warned that middle powers who bargain alone with a hegemon end up competing to offer the most accommodating terms &mdash; that, in his phrase, &ldquo;if we&rsquo;re not at the table, we&rsquo;re on the menu.&rdquo;<sup class="ref"><a href="#r18">18</a></sup> The loop is balancing, not reinforcing, which means coalition gains decay unless something offsets the defection pressure. Institutionalisation offsets it: a facility with rules and disbursements, not a communiqué. That is the structural argument for M3.</p>
+
+<p>The second structure is the <b>sovereignty&ndash;dependency paradox</b>. Inbound capital builds sovereign compute, which reduces dependency; the same inbound capital, if it arrives as foreign-owned hyperscale infrastructure, deepens reliance on foreign models and operators, which increases it. Whether the conditions bite decides which effect dominates. M1 is the edge that bends this paradox toward sovereignty; without it, the REDATA incentive regime risks subsidising the very dependency it is meant to cure.<sup class="ref"><a href="#r7">7</a>,<a href="#r8">8</a></sup></p>
+
+<p>The third structure is the <b>extraction&ndash;licence chain</b>. Mineral bargaining power and inbound datacentre capital both enlarge a socio-environmental footprint: lithium and rare-earth frontiers on Indigenous and quilombola land, datacentres drawing scarce water and clean power. That footprint erodes the socio-environmental licence C6 tracks.<sup class="ref"><a href="#r31">31</a>,<a href="#r32">32</a></sup> M1 and M3 are the levers that protect that licence: renewable-energy and water contrapartidas, free, prior and informed consultation under ILO&nbsp;169, the TFFF&rsquo;s Indigenous safeguards. An unconditioned extraction push has none of them. The chain is why the same minerals that raise C1 can lower C6, and why the strategy has to be conditioned rather than merely pursued.</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">3</span><span>Qualitative impact assessment with scenarios</span></h2>
+
+<h3><span class="num">3.1</span>Means&ndash;criteria scorecard and recommended policy</h3>
+<p>Table&nbsp;II scores each means against the six criteria. The pattern is clear before any weighting. M1, M2, and M3 are complementary: M1 generates leverage from assets and bends the dependency paradox, M2 builds the coalition, and M3 institutionalises it against the accommodation trap. M4 is powerful on leverage but is the only option that scores doubly adverse on retaliation. The United States&rsquo; July&nbsp;2025 tariff action named the 2025 platform-liability ruling and the PIX dispute explicitly.<sup class="ref"><a href="#r19">19</a></sup> M4 also worsens governance coherence by deepening reliance on the judiciary. M5 is dominated: it sacrifices the coalition for an independence Brazil cannot manufacture without a chip industry, and it carries the heaviest extraction footprint, which is why it also scores adverse on C6.</p>
+
+<p>C6 changes the reading. The recommended means score positive on it, but only because they are the <em class="term">conditioned</em> versions: capital traded for safeguards (M1), a coalition that travels with shared safeguard norms (M2), a facility built on the TFFF&rsquo;s Indigenous-protection template (M3). The conflict the criterion names does not disappear; the conditions hold it off. Strip the conditions, pursue the same minerals and datacentres without the renewable-energy, water and consultation contrapartidas, and M1 collapses to strongly adverse on C6. The recommendation, then, is not &ldquo;leverage&rdquo; in the abstract but conditioned leverage, and Section&nbsp;4 sets out which conditions.</p>
+
+<div class="tablewrap">
+<table class="matrix">
+<caption><b>Table II.</b> Means&ndash;criteria scorecard. Scores: <span class="score s2p">++</span> strongly favourable, <span class="score sp">+</span> favourable, <span class="score s0">0</span> neutral or mixed, <span class="score sm">&minus;</span> adverse, <span class="score s2m">&minus;&minus;</span> strongly adverse, toward the desired direction of each criterion.</caption>
+<thead>
+<tr><th style="width:3em">&nbsp;</th><th>Means</th>
+<th class="c">C1<br>Leverage</th><th class="c">C2<br>Coalition</th><th class="c">C3<br>Retaliation</th><th class="c">C4<br>Dependency</th><th class="c">C5<br>Coherence</th><th class="c" style="color:#2f6f4f">C6<br>Integrity</th></tr>
+</thead>
+<tbody>
+<tr><th>M1</th><td>Condition inbound capital</td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span><span class="notecol" style="font-size:11px">&Dagger;</span></td></tr>
+<tr><th>M2</th><td>Lead a middle-power coalition</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td></tr>
+<tr><th>M3</th><td>Build a TFFF-style facility</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score s2p">++</span></td></tr>
+<tr><th>M4</th><td>Wield power over Big Tech</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s2m">&minus;&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sp">+</span></td></tr>
+<tr><th>M5</th><td>Pursue autarky</td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s2m">&minus;&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span><span class="notecol" style="font-size:11px">&dagger;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:13px;color:var(--soft);font-family:var(--sans);margin-top:-2px">&dagger; M5 reduces dependency only in the long run and only if a domestic chip and model capacity materialises, which the CEITEC experience suggests is implausible on any policy-relevant horizon.<sup class="ref"><a href="#r3">3</a></sup> &nbsp;&Dagger; M1 scores positive on C6 only where its conditions actually carry socio-environmental safeguards (renewable-energy and water contrapartidas, ILO&nbsp;169 consultation); strip those and the same lever falls to <span class="score s2m">&minus;&minus;</span>. That contingency is the subject of Section&nbsp;4.</p>
+
+<p>The recommended policy is the bundle <b>M1&nbsp;+&nbsp;M2&nbsp;+&nbsp;M3</b>, with <b>M4 used selectively</b> as a bargaining instrument rather than a posture, and M5 rejected. The three reinforce each other across exactly the criteria the problem statement protects, and M3 is what keeps the coalition from decaying under the accommodation trap. M4 is held in reserve because its leverage is real but its retaliation cost is the highest in the table and falls on the whole economy, not only the AI file.</p>
+
+<h3><span class="num">3.2</span>External-factor scorecard</h3>
+<p>Table&nbsp;III reads the other way: it asks how the criteria move if each external factor intensifies, holding the recommended policy fixed. The reading is mostly encouraging for the strategy and explains its timing. Scarcer compute and hungrier mineral and energy markets raise the value of precisely the assets M1 conditions and M2&ndash;M3 pool. The exposure runs through rivalry: a harder US&ndash;China split raises both the value of Brazil&rsquo;s neutrality and the cost of exercising it. The same table carries the warning. The mineral and energy demand that scores ++ on leverage (C1) scores adverse on integrity (C6): the hotter the market, the harder the pressure to open frontiers faster than the safeguards can be built. C1 and C6 pull against each other through X3, and that is the conflict the strategy has to manage rather than ride.</p>
+
+<div class="tablewrap">
+<table class="matrix">
+<caption><b>Table III.</b> External-factor scorecard. Effect on each criterion of an <em>intensification</em> of the factor, under the recommended policy.</caption>
+<thead>
+<tr><th style="width:3em">&nbsp;</th><th>External factor (intensifying)</th>
+<th class="c">C1</th><th class="c">C2</th><th class="c">C3</th><th class="c">C4</th><th class="c">C5</th><th class="c" style="color:#2f6f4f">C6</th></tr>
+</thead>
+<tbody>
+<tr><th>X1</th><td>US&ndash;China tech rivalry</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score s0">0</span></td></tr>
+<tr><th>X2</th><td>Frontier AI &amp; compute demand</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td></tr>
+<tr><th>X3</th><td>Global minerals &amp; energy demand</td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><span class="num">3.3</span>Scenario analysis</h3>
+<p>Combining the external factors gives four scenarios. S0 is the baseline. S1, <em class="term">bipolar lock-in</em>, is a hard US&ndash;China split into technology blocs (X1 high). S2, <em class="term">frontier acceleration</em>, is rapid capability growth with compute and resource demand spiking together (X2, X3 high). S3, <em class="term">multilateral spring</em>, is a world where a UN-centred regime and the Global Digital Compact gain real traction and middle-power coordination becomes cheap.<sup class="ref"><a href="#r14">14</a>,<a href="#r15">15</a></sup> Table&nbsp;IV scores the recommended bundle in each.</p>
+
+<div class="tablewrap">
+<table class="matrix">
+<caption><b>Table IV.</b> Robustness of the recommended policy (M1&nbsp;+&nbsp;M2&nbsp;+&nbsp;M3, M4 in reserve) across scenarios.</caption>
+<thead>
+<tr><th style="width:3em">&nbsp;</th><th>Scenario</th>
+<th class="c">C1</th><th class="c">C2</th><th class="c">C3</th><th class="c">C4</th><th class="c">C5</th><th class="c" style="color:#2f6f4f">C6</th><th>Reading</th></tr>
+</thead>
+<tbody>
+<tr><th>S0</th><td>Baseline</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="notecol">Bundle performs as designed.</td></tr>
+<tr><th>S1</th><td>Bipolar lock-in</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2m">&minus;&minus;</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="notecol">Coalition is the hedge; accommodation trap bites hardest. Lean on M3.</td></tr>
+<tr><th>S2</th><td>Frontier acceleration</td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="notecol">Assets prized; tighten M1 conditions or both dependency and the licence give way.</td></tr>
+<tr><th>S3</th><td>Multilateral spring</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="notecol">Best case; M2&ndash;M3 and the safeguards compound.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The bundle is robust in the weak sense that matters for strategy: it never fails outright, and the instrument that carries it shifts predictably with the world. In a splitting world the facility (M3) does the work of holding the coalition together; in an accelerating world the conditionality (M1) does the work of keeping leverage from curdling into dependency. Autarky (M5) fails in every column of every scenario, which is the point of having kept it in view.</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">4</span><span>Conflicts and bounds</span></h2>
+<p>The strategy meets Brazil&rsquo;s other commitments at six points, and at four it cuts against the project unless bounded (Table&nbsp;V). None of the conflicts is hypothetical. Each is a live dispute with a paper trail: Ministério Público investigations, ILO&nbsp;169 complaints, state-assembly inquiries. Each also has a place in the plans where Brazil set its own line.</p>
+
+<div class="tablewrap">
+<table>
+<caption><b>Table V.</b> Where an AI/compute/critical-minerals leverage strategy collides with Brazil&rsquo;s own commitments, the concrete evidence, and the national instrument that should bound it.</caption>
+<thead>
+<tr><th>Conflict</th><th>What collides</th><th>Concrete evidence</th><th>Binding bound</th></tr>
+</thead>
+<tbody>
+<tr><th>Minerals vs. rights &amp; biomes</th><td>Mineral leverage (C1) vs. Indigenous/quilombola rights, water and the Cerrado/Amazon (C6).</td><td class="notecol">MPF-MG finds the Jequitinhonha lithium model perpetuates exclusion and degradation; 29 of 53 lithium processes sit within 10&nbsp;km of Indigenous lands or conservation units; ~2&nbsp;million litres of water per tonne.<sup class="ref"><a href="#r31">31</a></sup></td><td class="anchorcell">ILO&nbsp;169 free, prior &amp; informed consultation; PPA Indigenous-Peoples agenda; Plano Clima deforestation goal.</td></tr>
+<tr><th>Datacentres vs. grid &amp; water</th><td>Sovereign compute (C1, C4) vs. the clean grid, climate band and water security (C6).</td><td class="notecol">The Scala &ldquo;AI City&rdquo; in flood-hit Eldorado do Sul could approach Rio de Janeiro state&rsquo;s electricity draw and a third of the town&rsquo;s water; the TikTok/Casa dos Ventos site in Ceará sits over the Dunas aquifer without prior consultation.<sup class="ref"><a href="#r32">32</a></sup></td><td class="anchorcell">REDATA renewable-energy and water contrapartidas; mandatory EIA/RIMA; clean-energy additionality.</td></tr>
+<tr><th>Hyperscalers vs. sovereignty</th><td>Inbound capital (C1) vs. genuine digital sovereignty (C4, C6).</td><td class="notecol">ARTICLE&nbsp;19 warns REDATA risks &ldquo;data colonialism&rdquo;: Brazil supplies land, water and power while control stays with foreign clouds (US firms ~70% of the market); the 10% domestic-capacity and 2% R&amp;D conditions are thin.<sup class="ref"><a href="#r32">32</a>,<a href="#r35">35</a></sup></td><td class="anchorcell">Strengthened REDATA conditions: technology transfer, local R&amp;D, Portuguese-language models, Nuvem Soberana, interoperability.</td></tr>
+<tr><th>Growth vs. ecological transition</th><td>Industrial competitiveness vs. decarbonization.</td><td class="notecol">Novo PAC routes R$335&nbsp;bn to oil &amp; gas, including Foz do Amazonas exploration, against the PTE/Plano Clima logic &mdash; a contradiction inside the governing coalition.<sup class="ref"><a href="#r27">27</a></sup></td><td class="anchorcell">Plano Clima emissions band; Plano de Transforma&ccedil;&atilde;o Ecol&oacute;gica.</td></tr>
+<tr><th>Leverage vs. social priority</th><td>Public capital for compute/minerals vs. the social budget.</td><td class="notecol">REDATA&rsquo;s ~R$5.2&nbsp;bn tax expenditure and BNDES/FNDCT credit compete with the project&rsquo;s declared first priority, hunger and inequality, while datacentre employment is thin.<sup class="ref"><a href="#r29">29</a></sup></td><td class="anchorcell">PPA Eixo I; fiscal-social balance.</td></tr>
+<tr><th>Automation vs. jobs</th><td>AI adoption vs. employment and inequality.</td><td class="notecol">An ILO-based study estimates ~31.3&nbsp;million Brazilian jobs exposed to generative AI, with total exposure rising from 26.8% (2012) to 30.5% (2025).<sup class="ref"><a href="#r34">34</a></sup></td><td class="anchorcell">Transição justa (Plano Clima cross-cutting axis); reskilling and social protection; PBIA&rsquo;s human-centred mandate.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Read down the last column and the bounds are already written. Brazil has set itself an emissions band, signed ILO&nbsp;169, embedded a just transition in the Plano Clima, and attached contrapartidas to REDATA. The strategy does not need new safeguards invented for it; it needs the existing ones treated as binding rather than aspirational. Six commitments bound the means:</p>
+
+<div class="callout">
+<b>The bounds.</b> (1) The <b>Plano Clima emissions band</b> &mdash; compute and mining expansion must fit sectoral carbon budgets, and new clean generation for datacentres must be additive, not diverted. (2) <b>Indigenous and quilombola protection</b> &mdash; ILO&nbsp;169 consultation, with demarcation status never used to bypass it. (3) <b>Water security</b> &mdash; enforce REDATA water standards and require EIA/RIMA for large datacentres and mines in stressed basins. (4) <b>Just transition</b> &mdash; reskilling, social protection, and a say for workers over technology. (5) <b>Genuine sovereignty contrapartidas</b> &mdash; domestic capacity, R&amp;D and interoperability, not nominal data residency. (6) <b>The green-industrial logic</b> &mdash; channel mineral and compute value into domestic processing and the bioeconomy, not raw export.
+</div>
+
+<p>The practical consequence is sequencing, not abandonment. The leverage is real and the window (Section&nbsp;3) is open, so the strategy is worth pursuing &mdash; but staged behind the safeguards rather than ahead of them. Four triggers should change the posture outright: a datacentre cluster whose projected demand exceeds local clean-generation additionality should be relocated or deferred; a breach of a Plano Clima sectoral budget should cap the compute and mining electricity draw; an adverse ILO&nbsp;169 or Funai consultation finding should halt licensing; and unmet REDATA contrapartidas should claw back the incentive. None of these is exotic. Each is enforcement of a commitment Brazil has already made.</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">5</span><span>Actors and institutions</span></h2>
+<p>The client is a coalition, not a principal. The analysis so far has treated &ldquo;Brazil&rdquo; as if it chooses; Section&nbsp;5 drops that fiction and looks at the actors whose alignment the strategy requires &mdash; including the environmental authorities and affected communities that the conflicts of Section&nbsp;4 put squarely in the room.</p>
+
+<h3><span class="num">5.1</span>Interests, objectives and possible actions</h3>
+<p>Table&nbsp;VI lists the principal actors, their core interests, the resources they bring, and the actions open to each; the lower block holds the external actors.</p>
+<div class="tablewrap">
+<table>
+<caption><b>Table VI.</b> Principal actors, their core interest, the resources they bring, and the actions available to them. External actors in the lower block.</caption>
+<thead>
+<tr><th>Actor</th><th>Core interest</th><th>Key resources</th><th>Possible actions</th></tr>
+</thead>
+<tbody>
+<tr><th>Presidency / Casa Civil <span class="notecol">(client)</span></th><td>Coherent national strategy; political credit.</td><td>Convening authority, agenda, decree power.</td><td>Set priorities; arbitrate between ministries; sponsor legislation.</td></tr>
+<tr><th>MCTI</th><td>Scientific sovereignty; compute and talent.</td><td>PBIA, FNDCT funding, the LNCC supercomputing stock.<sup class="ref"><a href="#r3">3</a>,<a href="#r6">6</a></sup></td><td>Direct compute investment; steer the sovereign-capacity agenda.</td></tr>
+<tr><th>Itamaraty / MRE</th><td>Multilateral standing; an autonomous foreign policy.</td><td>Diplomatic network; G20, BRICS, COP and UN access.<sup class="ref"><a href="#r12">12</a>,<a href="#r13">13</a>,<a href="#r14">14</a></sup></td><td>Build the coalition (M2); negotiate the facility (M3).</td></tr>
+<tr><th>Economic bloc <span class="notecol">(MDIC&nbsp;·&nbsp;Fazenda&nbsp;·&nbsp;BNDES)</span></th><td>Investment, industrialisation, fiscal balance.</td><td>REDATA incentives, tax instruments, BNDES capital.<sup class="ref"><a href="#r7">7</a>,<a href="#r20">20</a></sup></td><td>Set the conditions on inbound capital (M1); seed the facility.</td></tr>
+<tr><th>MME / EPE</th><td>Energy transition; grid expansion; clean-power as an asset.</td><td>PNE/PDE planning; REDATA energy conditions; the ~88% renewable grid.<sup class="ref"><a href="#r33">33</a></sup></td><td>Set energy contrapartidas; allocate clean generation; gate datacentre siting.</td></tr>
+<tr><th>Environmental bloc <span class="notecol">(MMA&nbsp;·&nbsp;Ibama&nbsp;·&nbsp;ICMBio)</span></th><td>The emissions band; biome and water protection; licensing integrity.</td><td>Environmental licensing; the Plano Clima and the NDC; enforcement.<sup class="ref"><a href="#r25">25</a></sup></td><td>Grant, deny or condition EIA/RIMA for mines and datacentres; hold the band.</td></tr>
+<tr><th>ANPD</th><td>Becoming the central AI regulator.</td><td>LGPD authority now; SIA coordination if PL&nbsp;2338 passes.<sup class="ref"><a href="#r5">5</a></sup></td><td>Issue rules; coordinate sectoral regulators &mdash; once empowered.</td></tr>
+<tr><th>Judiciary <span class="notecol">(STF&nbsp;·&nbsp;TSE)</span></th><td>Constitutional order; electoral integrity.</td><td>Binding rulings; the de facto regulatory vacuum it now fills.<sup class="ref"><a href="#r16">16</a>,<a href="#r17">17</a></sup></td><td>Set platform and electoral-AI rules absent a statute.</td></tr>
+<tr><th>National Congress</th><td>Varied; partly aligned with platform interests.</td><td>Legislative monopoly; the veto over PL&nbsp;2338.<sup class="ref"><a href="#r5">5</a></sup></td><td>Pass, dilute, or stall the AI law; block executive decrees.</td></tr>
+<tr><th>Indigenous peoples &amp; affected communities <span class="notecol">(APIB&nbsp;·&nbsp;quilombos&nbsp;·&nbsp;Funai)</span></th><td>Territorial rights; water; free, prior and informed consultation.</td><td>ILO&nbsp;169 rights; alliance with the Ministério Público; legitimacy and mobilisation.<sup class="ref"><a href="#r30">30</a>,<a href="#r31">31</a></sup></td><td>Consent to or contest licensing; litigate; mobilise at home and abroad.</td></tr>
+<tr><th>Big Tech platforms <span class="notecol">(external)</span></th><td>Market access; minimal liability.</td><td>Infrastructure, models, capital; lobbying reach.</td><td>Invest or withhold; litigate; lobby Congress.</td></tr>
+<tr><th>Great powers <span class="notecol">(US&nbsp;·&nbsp;China, external)</span></th><td>Keeping Brazil inside their technology orbit.</td><td>Compute, chips, frontier models; tariffs and export controls.<sup class="ref"><a href="#r19">19</a></sup></td><td>Offer access; coerce; compete for alignment.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><span class="num">5.2</span>Formal institutional context</h3>
+<p>The formal rules constrain who may do what, and several of them are unsettled in ways that bear directly on the strategy (Table&nbsp;VII). Two are worth stating in the Crawford&ndash;Ostrom grammar,<sup class="ref"><a href="#r38">38</a></sup> because they are the rules most likely to break.</p>
+
+<div class="tablewrap">
+<table>
+<caption><b>Table VII.</b> Selected obligations, rights and prohibitions in the formal institutional context.</caption>
+<thead>
+<tr><th>Actor</th><th>Obligations</th><th>Rights</th><th>Prohibitions</th></tr>
+</thead>
+<tbody>
+<tr><th>Executive / client</th><td>Initiate legislation that expands a federal agency&rsquo;s mandate.</td><td>Issue regulatory decrees; direct the federal administration.</td><td>Cannot assign new statutory powers by decree alone.<sup class="ref"><a href="#r5">5</a></sup></td></tr>
+<tr><th>ANPD</th><td>Enforce the LGPD; coordinate the SIA once enacted.</td><td>Issue binding data-protection rules.</td><td>May not regulate AI beyond the powers a statute grants.<sup class="ref"><a href="#r5">5</a></sup></td></tr>
+<tr><th>Judiciary</th><td>Decide cases brought before it; uphold the constitution.</td><td>Strike down laws; bind platforms via ruling.</td><td>Should not legislate &mdash; a line increasingly blurred.<sup class="ref"><a href="#r16">16</a></sup></td></tr>
+<tr><th>Platforms</th><td>Remove manifestly unlawful content once aware of it.</td><td>Operate; contest orders in court.</td><td>May not host clearly illegal content with impunity post-2025.<sup class="ref"><a href="#r16">16</a></sup></td></tr>
+<tr><th>Foreign investors</th><td>Meet REDATA conditions to claim incentives.</td><td>Repatriate capital; access the market.</td><td>Cannot claim tax benefits without the energy and local-capacity conditions.<sup class="ref"><a href="#r7">7</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<b>ADICO &mdash; rule on the regulator&rsquo;s mandate.</b> The Executive <b>(attribute)</b> <b>must</b> <b>(deontic)</b> initiate legislation to vest AI-governance powers in the ANPD <b>(aim)</b> whenever those powers exceed its existing statutory mandate <b>(condition)</b>, <b>or else</b> the resulting act is exposed to challenge for unconstitutional initiative <b>(or-else)</b>.<sup class="ref"><a href="#r5">5</a></sup>
+<br><br>
+<b>ADICO &mdash; rule on platform liability.</b> An application provider <b>(attribute)</b> <b>must</b> <b>(deontic)</b> act expeditiously to remove manifestly unlawful content <b>(aim)</b> once it is aware of it, even absent a prior court order <b>(condition)</b>, <b>or else</b> it may be held civilly liable <b>(or-else)</b>.<sup class="ref"><a href="#r16">16</a></sup>
+</div>
+
+<h3><span class="num">5.3</span>Resource dependency</h3>
+<p>Figure&nbsp;4 places the client at the centre of the flows it depends on. The client&rsquo;s hardest dependencies (compute, chips, frontier models) run to actors outside its authority, and the same actors hold the coercive instruments (tariffs, export controls) drawn in red. What the client can offer in return is real but upstream: minerals, clean energy, market access. The strategy tries to improve the terms of trade along these arrows, and to add the bottom channel, Itamaraty to middle-power partners, as a counterweight to the great-power channel on the left.</p>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf4" type="checkbox"><label class="figbox" for="zf4">{{FIG4}}</label>
+  <figcaption><b>Figure 4.</b> Resource-dependency network. Arrows point from the provider of a resource toward the actor that depends on it; the label names the resource. The client (green) is a dependent hub. External actors are dashed; the red arrow marks coercive leverage.</figcaption>
+</figure>
+
+<h3><span class="num">5.4</span>Power&ndash;interest matrix</h3>
+<p>Figure&nbsp;5 sorts the actors by power and interest. The key-players quadrant is crowded, and that crowding is the finding. AI governance in Brazil has too many high-power, high-interest actors and no settled hierarchy among them. That is the coordination problem the strategy must solve internally before it can project anything outward. Three placements carry most of the implication. Congress sits as a powerful but disengaged context-setter &mdash; it holds the veto over the AI law yet has let it stall, which is what leaves the judiciary filling the vacuum. The ANPD, the natural regulator, sits among the subjects, high in interest and low in present power, waiting on a statute. And the middle-power partners sit there too: individually weak, collectively the entire premise of M2 and M3. Moving those partners from subjects toward players is, in one image, the external task of the strategy; empowering the ANPD is the internal one. The conflicts of Section&nbsp;4 add two more. The environmental bloc (MMA, Ibama) holds real licensing power and sits among the context-setters the strategy must keep satisfied. Indigenous peoples and affected communities sit low in formal power but high in interest; through ILO&nbsp;169 and the courts they can halt a project outright, which makes moving them from contestation toward consent a precondition of the strategy, not a courtesy.</p>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf5" type="checkbox"><label class="figbox" for="zf5">{{FIG5}}</label>
+  <figcaption><b>Figure 5.</b> Power&ndash;interest matrix. The client and the great powers sit among the key players; Congress and the environmental bloc (MMA, Ibama) are high-power context-setters; the ANPD, the middle-power partners, civil society, and Indigenous and affected communities are high-interest subjects whose power the strategy must raise or reckon with.</figcaption>
+</figure>
+</section>
+
+<section id="s6">
+<h2><span class="num">6</span><span>Multi-actor system diagram</span></h2>
+<p>The final diagram (Figure&nbsp;6) returns to the causal map of Section&nbsp;2 and colours each recommended means by the actor that must own it. The picture is a division of labour. The economic bloc owns conditionality (M1); Itamaraty owns the coalition and the facility (M2, M3); the judiciary&rsquo;s leverage over Big Tech (M4) is available but kept to the side. The diagram also adds what the partners bring rather than what Brazil does to them: a partner-owned means, pooling a shared compute and data commons among outside-frontier peers (M6), and a partner criterion, the capacity gains those partners would need to see to stay in the coalition (C7). C7 is the answer to the accommodation trap. Partners defect when the bloc costs them more than it returns; a facility that visibly raises their capacity, and a commons they learn and build from together, is what makes staying worth more than the bilateral deal a great power will offer them.</p>
+
+<figure class="wide">
+  <input class="zoomcb" id="zf6" type="checkbox"><label class="figbox" for="zf6">{{FIG6}}</label>
+  <figcaption><b>Figure 6.</b> Multi-actor system diagram. Recommended means are coloured by the actor that owns them; M6 and criterion C7 (ochre) are introduced by the middle-power partners; criterion C6 (green) is the socio-environmental and sovereignty bound carried through from Figure&nbsp;2. The accommodation-trap loop is retained from Figure&nbsp;3.
+  <div class="legend" style="margin-top:10px">
+    <span><span class="sw steel"></span> Economic bloc &mdash; M1</span>
+    <span><span class="sw teal"></span> Itamaraty &mdash; M2, M3</span>
+    <span><span class="sw indigo"></span> Judiciary &mdash; M4</span>
+    <span><span class="sw ochre"></span> Middle-power partners &mdash; M6, C7</span>
+    <span><span class="sw" style="background:#dcebe1;border-color:#2f6f4f"></span> Socio-environmental bound &mdash; C6</span>
+  </div>
+  </figcaption>
+</figure>
+
+<p>Read together, the actor analysis and the causal map give the same instruction. The strategy is feasible only as a coalition &mdash; internally, among ministries that currently optimise separately, and externally, among partners who will stay only if the facility pays. The client&rsquo;s distinctive job is not to build any single means but to hold that coalition together long enough for the assets to be converted before the accommodation trap pulls it apart. And it has to carry the safeguards rather than externalise them: leverage assembled by breaking Brazil&rsquo;s own climate, territorial and social commitments (C6) buys a new dependency, not sovereignty.</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">7</span><span>From Brazil to a middle-power coalition</span></h2>
+<p>Brazil is one client. The same analysis runs for a different unit: a coalition of middle and supply-chain powers as the client itself, negotiating the global AI order together rather than each on its own. Most of the structure carries over. The fundamental objective is shared: agency over an AI-driven future without winning the frontier. The focal means survive almost unchanged: condition inbound capital on common terms (M1), lead and widen the coalition (M2), institutionalise it in a shared facility (M3), and hold collective market and regulatory power over the frontier vendors (M4). Autarky (M5) fails for the bloc as it fails for Brazil. The coalition is also where peer-learning and cooperation happen: a shared compute and data commons (M6), pooled safety research, and regulatory lessons traded across members rather than each learned the hard way.</p>
+
+<p>What changes is the actor map. The client is no longer one government but a set of them, each carrying the defection incentive the accommodation trap describes, plus a coordinating secretariat that has to be built rather than assumed. The great powers and the hyperscalers keep their roles. The members divide along the stack the introduction set out: compute and capital from some, energy, minerals and land from others, large consumer markets from a third.<sup class="ref"><a href="#r36">36</a></sup> The coalition&rsquo;s leverage is the sum of those stakes; its fragility is that each member can be offered a separate bilateral deal.</p>
+
+<p>The criteria carry over, with one of them turned outward. C6, the socio-environmental and sovereignty bound, becomes a shared standard the coalition has to hold &mdash; otherwise members compete each other&rsquo;s safeguards down, and a race to the bottom on environmental and labour terms becomes the coalition&rsquo;s version of the accommodation trap. This is a sketch, not the analysis. A proper treatment would name the members, score the bundle for the bloc rather than for Brazil, model the defection dynamics directly, and add the criteria that appear only at coalition level &mdash; burden-sharing, the seat of the secretariat, the rule for admitting members. That is the next paper; this one establishes the method on a single, concrete case first.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span><span>Reflections</span></h2>
+<p>Placed on Mayer&rsquo;s hexagon of policy-analytic activities,<sup class="ref"><a href="#r37">37</a></sup> this paper sits mainly in two corners: <em class="term">research and analyse</em>, in the system and actor models, and <em class="term">design and recommend</em>, in the scored bundle. It touches a third, <em class="term">clarify values and arguments</em>, wherever the scoring makes a contestable judgement explicit &mdash; the choice of focal objective above all. It does not attempt to <em class="term">mediate</em> or <em class="term">democratise</em>; those would require the partners in the room, not modelled on a page.</p>
+
+<p>The style is correspondingly the rational and the client-advice style. The analysis is laid out so its judgements can be checked and argued with, and it is addressed to a client with a decision to make. It is not a participatory exercise, and it should not be mistaken for one. The actor analysis is a model of interests, not a substitute for asking the actors.</p>
+
+<p>The recommendation is a single package, conditioned and sequenced. The bracketed codes tie each item back to the analysis; the plain sentences stand on their own:</p>
+<ul class="tight">
+<li><b>Lead with leverage, not a frontier race.</b> Brazil cannot out-build the United States or China at the cutting edge, and should stop spending scarce public money trying. Its leverage is what it already holds: minerals, clean power, a large market, and a diplomatic network.</li>
+<li><b>Attach conditions to foreign investment (M1).</b> Trade access to that market, those minerals and that power for things that build domestic capacity: computing capacity kept in Brazil, data stored in-country, and real technology transfer, rather than investment that deepens dependence.</li>
+<li><b>Build a coalition, and bargain inside it rather than alone (M2).</b> Brazil should act as one member of a wider group of middle and supply-chain powers, so that a great power cannot pick countries off one at a time.</li>
+<li><b>Give the coalition an institution (M3).</b> Fund a standing facility modelled on Brazil&rsquo;s Tropical Forests Forever Facility (TFFF), so the coalition is held together by rules and money rather than communiqu&eacute;s.</li>
+<li><b>Keep regulatory and court power over Big Tech in reserve (M4).</b> It is real leverage, but it carries the highest retaliation cost of any option, so use it to bargain rather than as a standing posture.</li>
+<li><b>Do not try to go it alone (M5).</b> Full self-sufficiency is too slow and too costly without a domestic chip industry.</li>
+<li><b>Stay inside Brazil&rsquo;s own commitments.</b> Keep the strategy within the national climate targets, Indigenous consultation (ILO&nbsp;169) and just-transition promises, and stage it behind those safeguards rather than ahead of them.</li>
+<li><b>Pass the AI law and fix the regulator&rsquo;s mandate.</b> Until a statute exists the courts set technology policy by default &mdash; the same behaviour the great powers cite when they retaliate.<sup class="ref"><a href="#r5">5</a>,<a href="#r19">19</a></sup></li>
+</ul>
+
+<p>The scores are qualitative and ordinal; they record direction and rough magnitude, not quantities, and they have not been weighted into a single ranking, which is deliberate &mdash; the weighting is the client&rsquo;s, not the analyst&rsquo;s. The causal diagram fixes signs that in reality are conditional, and the accommodation trap in particular depends on parameters this paper does not estimate: how fast coercion bites, how much the facility pays. The actor analysis is a snapshot of a system in motion: the AI law, the regulator&rsquo;s mandate, and the mineral deals were all unsettled as this was written.<sup class="ref"><a href="#r5">5</a>,<a href="#r10">10</a></sup> A fuller treatment would quantify the leverage indicator, model the defection dynamics, and test the recommendation against the actors&rsquo; own responses rather than against scenarios alone. The argument offered here is the prior step: a defensible account of why, for Brazil, leverage is the objective worth maximising, and a coalition the only way to hold it.</p>
+</section>
+
+<section id="refs">
+<h2><span class="num">&nbsp;</span><span>References</span></h2>
+<div class="refs">
+<ol>
+<li id="r1"><b>Arq Foundation (Arq Team).</b> Preparing Europe for Transformative AI: a tech-tree strategy for agency, resilience and flourishing. June 2026. <a href="https://www.arq.foundation/research/preparing-europe-for-transformative-ai">arq.foundation/research/preparing-europe-for-transformative-ai</a>.</li>
+<li id="r2"><b>Enserink, B., Hermans, L., Kwakkel, J., Thissen, W., Koppenjan, J., &amp; Bots, P.</b> Policy Analysis of Multi-Actor Systems. Lemma / Eleven International, The Hague, 2010.</li>
+<li id="r3"><b>MCTI.</b> Plano Brasileiro de Intelig&ecirc;ncia Artificial (PBIA) 2024&ndash;2028 &mdash; &ldquo;IA para o Bem de Todos&rdquo;; R$23.03&nbsp;bn; CCT Resolu&ccedil;&atilde;o n&ordm;&nbsp;4, Nov 2024.</li>
+<li id="r4"><b>EBIA.</b> Estrat&eacute;gia Brasileira de Intelig&ecirc;ncia Artificial, MCTI, 2021.</li>
+<li id="r5"><b>Senado Federal / C&acirc;mara dos Deputados.</b> PL 2338/2023 (AI legal framework); Senate approval Dec 2024; special committee 2025; SIA / ANPD coordination and the initiative-of-law question.</li>
+<li id="r6"><b>LNCC / Eviden (Atos).</b> Santos Dumont supercomputer upgrade to 18.85 petaflops, completed 2025.</li>
+<li id="r7"><b>Government of Brazil.</b> REDATA &mdash; Special Taxation Regime for Datacentre Services, Provisional Measure 1,318 of 17 Sept 2025.</li>
+<li id="r8"><b>Ministry of Finance (Fazenda).</b> Statement on REDATA investment potential (up to ~R$2&nbsp;trillion over the decade), 2025.</li>
+<li id="r9"><b>U.S. Geological Survey.</b> Mineral Commodity Summaries 2025 (rare earths and niobium reserves and production).</li>
+<li id="r10"><b>USA Rare Earth, Inc.</b> Definitive agreement to acquire Serra Verde Group, Form 8-K / press release, 20 Apr 2026; closing expected Q3 2026.</li>
+<li id="r11"><b>EPE / MME.</b> Balan&ccedil;o Energ&eacute;tico Nacional 2025 (electricity matrix ~88% renewable in 2024).</li>
+<li id="r12"><b>G20 Brazil.</b> Rio de Janeiro Leaders&rsquo; Declaration, Nov 2024; Macei&oacute; Digital Economy Ministerial Declaration, Sept 2024.</li>
+<li id="r13"><b>TFFF Secretariat / COP30.</b> Tropical Forests Forever Facility, launched Belém, 6 Nov 2025; &gt;US$6.7&nbsp;bn announced and Launch Declaration endorsed by 66 countries by 22 Nov 2025.</li>
+<li id="r14"><b>BRICS.</b> Leaders&rsquo; Statement on the Global Governance of Artificial Intelligence, 17th Summit, Rio de Janeiro, 7 July 2025.</li>
+<li id="r15"><b>United Nations.</b> Global Digital Compact, adopted within the Pact for the Future, Sept 2024; report of the High-Level Advisory Body on AI, 2024.</li>
+<li id="r16"><b>Supremo Tribunal Federal.</b> RE 1.037.396 and RE 1.057.258 (Themes 987 &amp; 533), partial unconstitutionality of Art. 19 of the Marco Civil da Internet, 26 June 2025.</li>
+<li id="r17"><b>Tribunal Superior Eleitoral.</b> Resolu&ccedil;&atilde;o 23.732/2024 on AI in the 2024 elections; updated rules for the 2026 general elections, 2026.</li>
+<li id="r18"><b>Carney, M.</b> Address to the World Economic Forum, Davos, 20 Jan 2026 (&ldquo;at the table&hellip;on the menu&rdquo;; middle powers and accommodation).</li>
+<li id="r19"><b>Office of the U.S. Trade Representative / White House.</b> July 2025 tariff action on Brazil citing the STF ruling and PIX.</li>
+<li id="r20"><b>BNDES.</b> AI and datacentre investment fund announced for early 2026; BNDES&ndash;China Ex-Im Bank fund, Oct 2025.</li>
+<li id="r21"><b>Prosus / Dealroom.</b> The State of AI in Europe, 2026 (Europe &lt;5% of global AI compute).</li>
+<li id="r22"><b>CEBRI; Belfer Center.</b> Analyses of Brazilian &ldquo;active non-alignment&rdquo; and multi-alignment between Washington, Beijing, and the developing world, 2024&ndash;2025.</li>
+<li id="r23"><b>Government of Brazil (Planejamento e Orçamento).</b> Plano Plurianual (PPA) 2024&ndash;2027, Lei 14.802/2024; three eixos, six priorities, 35 objectives.</li>
+<li id="r24"><b>MDIC / CNDI / ABDI.</b> Nova Indústria Brasil, 22 Jan 2024; six missions to 2033; Plano Mais Produção (R$300&nbsp;bn through 2026, BNDES/Finep/Embrapii).</li>
+<li id="r25"><b>MMA / Comitê Interministerial sobre Mudança do Clima.</b> Plano Clima (Plano Nacional sobre Mudança do Clima), approved Dec 2024, mitigation strategy Mar 2025; NDC: &minus;59 to &minus;67% by 2035, net-zero 2050.</li>
+<li id="r26"><b>Ministério da Fazenda.</b> Plano de Transformação Ecológica, launched COP28, Dec 2023; six axes (sustainable finance, technological densification, bioeconomy, energy transition, circular economy, green infrastructure).</li>
+<li id="r27"><b>Casa Civil.</b> Novo PAC, Aug 2023 (~R$1.7&nbsp;trillion, nine axes incl. Inclusão Digital e Conectividade). On the R$335&nbsp;bn oil-and-gas allocation and Foz do Amazonas: <b>Observatório do Clima</b>, 2023.</li>
+<li id="r28"><b>MCTI.</b> Estratégia Nacional de Ciência, Tecnologia e Inovação (ENCTI) 2024&ndash;2034; four axes; public consultation Dec 2025 (in finalization at time of writing).</li>
+<li id="r29"><b>Government of Brazil / IBGE.</b> Brasil Sem Fome (decree 2023); Bolsa Família; IBGE EBIA/PNADc Q4 2024 (severe food insecurity 3.2% of households), released Oct 2025.</li>
+<li id="r30"><b>ANM / MME; Congresso Nacional.</b> Política Pró-Minerais Estratégicos (Decreto 10.657/2021); Conselho Nacional de Política Mineral (installed 16 Oct 2025); PL 2780/2024 (Política Nacional de Minerais Críticos e Estratégicos), approved Câmara 6 May 2026, pending Senate.</li>
+<li id="r31"><b>Ministério Público Federal&ndash;MG; Repórter Brasil; Cáritas.</b> Socio-environmental impacts of lithium extraction in the Vale do Jequitinhonha; 29 of 53 lithium processes within 10&nbsp;km of Indigenous lands or conservation units, 2025&ndash;2026.</li>
+<li id="r32"><b>ARTICLE&nbsp;19; investigative reporting.</b> Data-centre siting and the &ldquo;data colonialism&rdquo; critique of REDATA; the Scala &ldquo;AI City&rdquo; in Eldorado do Sul and the TikTok/Casa dos Ventos project in Ceará, 2025&ndash;2026.</li>
+<li id="r33"><b>MME / EPE.</b> Combustível do Futuro (Lei 14.993/2024); PNE 2050/2055 and PDE 2035 (public consultation Feb 2026); ~88% renewable electricity matrix.</li>
+<li id="r34"><b>LCA 4intelligence, drawing on ILO and IBGE PNAD Contínua.</b> Estimated ~31.3&nbsp;million Brazilian jobs exposed to generative AI; total exposure 26.8% (2012) to 30.5% (2025), June 2025.</li>
+<li id="r35"><b>MGI / Serpro / Dataprev.</b> Nuvem de Governo (Nuvem Soberana) and the digital-sovereignty agenda; cloud-market concentration (US firms ~70% of the global market), 2025.</li>
+<li id="r36"><b>World Economic Forum (D. Elliott).</b> Middle powers: what are they and why do they matter? 26 Jan 2024. <a href="https://www.weforum.org/stories/2024/01/middle-powers-multilateralism-international-relations/">weforum.org/stories/2024/01/middle-powers-multilateralism-international-relations</a>. See also WEF, <i>Shaping Cooperation in a Fragmenting World</i> (2024).</li>
+<li id="r37"><b>Mayer, I. S., van Daalen, C. E., &amp; Bots, P. W. G.</b> Perspectives on policy analyses: a framework for understanding and design. <i>International Journal of Technology, Policy and Management</i>, 4(2), 2004 (the six policy-analytic activities, or &ldquo;hexagon&rdquo;).</li>
+<li id="r38"><b>Crawford, S. E. S., &amp; Ostrom, E.</b> A Grammar of Institutions. <i>American Political Science Review</i>, 89(3), 1995 (the ADICO syntax of institutional statements).</li>
+</ol>
+</div>
+</section>
+
+<section id="appendix">
+<h2><span class="num">&nbsp;</span><span>Appendix &mdash; the national plans, by axis</span></h2>
+<p style="color:var(--soft);font-family:var(--sans);font-size:13.5px">The consolidation in the introduction draws on the plans below. Official axes, missions and targets are given as published (Portuguese, with English gloss); lead body, horizon and headline budget are noted where fixed. Items still in consultation or pending enactment are flagged.</p>
+
+<h3>A1 &middot; PPA 2024&ndash;2027 &mdash; Plano Plurianual</h3>
+<p class="appxmeta">Planejamento e Orçamento &middot; 2024&ndash;2027 &middot; ~R$13.3&nbsp;tn &middot; the constitutional master plan (Lei 14.802/2024).</p>
+<ul class="tight">
+<li><b>Three eixos:</b> <i>Desenvolvimento social e garantia de direitos</i> (social development and rights); <i>Desenvolvimento econômico, sustentabilidade socioambiental e climática</i> (economic development, environmental and climate sustainability); <i>Defesa da democracia e reconstrução do Estado e da soberania</i> (defence of democracy, reconstruction of the State and sovereignty).</li>
+<li><b>Six priorities:</b> combate à fome e redução das desigualdades; educação básica; saúde; Novo PAC; neoindustrialização; combate ao desmatamento e emergência climática.</li>
+<li><b>Visão 2027:</b> a democratic, just, developed and environmentally sustainable country. 35 strategic objectives, 69 indicators, five cross-cutting agendas (Children; Women; Racial Equality; Indigenous Peoples; Environment).</li>
+</ul>
+
+<h3>A2 &middot; Nova Indústria Brasil (NIB)</h3>
+<p class="appxmeta">MDIC / CNDI / ABDI &middot; to 2033 &middot; Plano Mais Produção R$300&nbsp;bn through 2026 (BNDES, Finep, Embrapii).</p>
+<ul class="tight">
+<li><b>Mission 1:</b> <i>Cadeias agroindustriais sustentáveis e digitais</i> &mdash; sustainable, digital agro-industrial chains for food, nutritional and energy security.</li>
+<li><b>Mission 2:</b> <i>Complexo econômico-industrial da saúde</i> &mdash; resilient health industrial complex to reduce SUS vulnerabilities (70% of needs made domestically).</li>
+<li><b>Mission 3:</b> <i>Infraestrutura, saneamento, moradia e mobilidade sustentáveis</i> &mdash; sustainable infrastructure, sanitation, housing and mobility.</li>
+<li><b>Mission 4:</b> <i>Transformação digital da indústria</i> &mdash; digital transformation of industry (digitalize 90% of firms). <span class="anchor">Houses REDATA / data-centre policy.</span></li>
+<li><b>Mission 5:</b> <i>Bioeconomia, descarbonização e transição e segurança energéticas</i> &mdash; bioeconomy, decarbonization, energy transition and security.</li>
+<li><b>Mission 6:</b> <i>Tecnologias para a soberania e defesa nacionais</i> &mdash; sovereignty and defence technologies (autonomy in 50% of critical defence tech).</li>
+</ul>
+
+<h3>A3 &middot; Plano Clima &mdash; Plano Nacional sobre Mudança do Clima</h3>
+<p class="appxmeta">MMA / Comitê Interministerial sobre Mudança do Clima &middot; approved Dec 2024; sectoral strategy Mar 2025.</p>
+<ul class="tight">
+<li><b>Two pillars:</b> <i>mitigação</i> (an Estratégia Nacional de Mitigação plus eight sectoral mitigation plans) and <i>adaptação</i> (adaptation plans).</li>
+<li><b>NDC targets:</b> net emissions &minus;59% to &minus;67% below 2005 by 2035 (0.85&ndash;1.05&nbsp;GtCO&#8322;e); interim 2030 of 1.2&nbsp;GtCO&#8322;e; net-zero 2050.</li>
+<li><b>Cross-cutting:</b> <i>transição justa</i> (just transition) as an explicit axis; economic instruments include Fundo Clima, sovereign sustainable bonds, Eco Invest Brasil, the Taxonomia Sustentável and the TFFF.</li>
+</ul>
+
+<h3>A4 &middot; Plano de Transformação Ecológica (PTE)</h3>
+<p class="appxmeta">Ministério da Fazenda &middot; launched COP28, Dec 2023 &middot; the greening/financing counterpart to NIB.</p>
+<ul class="tight">
+<li><b>Six axes:</b> <i>finanças sustentáveis</i> (sustainable finance); <i>adensamento tecnológico</i> (technological densification); <i>bioeconomia</i> (bioeconomy); <i>transição energética</i> (energy transition); <i>economia circular</i> (circular economy); <i>nova infraestrutura verde e adaptação</i> (green infrastructure and adaptation).</li>
+<li><b>Instruments:</b> regulated carbon market; sovereign sustainable bonds (first issuance ~US$2&nbsp;bn); national sustainable taxonomy; reformed Fundo Clima; Eco Invest Brasil.</li>
+</ul>
+
+<h3>A5 &middot; Novo PAC</h3>
+<p class="appxmeta">Casa Civil &middot; Aug 2023 &middot; ~R$1.7&nbsp;trillion.</p>
+<ul class="tight">
+<li><b>Nine axes:</b> Cidades Sustentáveis e Resilientes; Transição e Segurança Energética; Transporte Eficiente e Sustentável; <b>Inclusão Digital e Conectividade</b> (R$27.9&nbsp;bn, a new axis); Água para Todos; Infraestrutura Social Inclusiva; Inovação para Indústria e Defesa; Educação, Ciência e Tecnologia; Saúde.</li>
+<li><b>Digital component:</b> 4G/5G expansion across 5,570 municipalities; connectivity for 138,000 schools and 24,000 health units. <span class="anchor">Tension: R$335&nbsp;bn allocated to oil &amp; gas.</span></li>
+</ul>
+
+<h3>A6 &middot; ENCTI 2024&ndash;2034 &mdash; science, technology &amp; innovation</h3>
+<p class="appxmeta">MCTI &middot; ten-year horizon &middot; public consultation Dec 2025 (in finalization).</p>
+<ul class="tight">
+<li><b>Four axes:</b> expansão e integração do Sistema Nacional de CT&amp;I; inovação empresarial e reindustrialização (tied to NIB missions); projetos estratégicos para a soberania tecnológica; CT&amp;I para o desenvolvimento social.</li>
+<li><b>Priority technologies needing intensive effort:</b> IA, semicondutores, tecnologias quânticas, transição energética. Detailed targets set in five-year PACTI action plans.</li>
+</ul>
+
+<h3>A7 &middot; PBIA 2024&ndash;2028 &mdash; Plano Brasileiro de Inteligência Artificial</h3>
+<p class="appxmeta">MCTI &middot; July 2024 &middot; R$23.03&nbsp;bn, 54 initiatives &middot; &ldquo;IA para o Bem de Todos&rdquo;; successor to the 2021 EBIA.<sup class="ref"><a href="#r4">4</a></sup></p>
+<ul class="tight">
+<li><b>Axis 1 &mdash; Infraestrutura e Desenvolvimento de IA</b> (R$5.79&nbsp;bn): Santos Dumont upgrade, renewable-powered datacentres, Portuguese-language models.</li>
+<li><b>Axis 2 &mdash; Difusão, Formação e Capacitação</b> (R$1.15&nbsp;bn): skills and talent, including marginalized groups.</li>
+<li><b>Axis 3 &mdash; IA para os Serviços Públicos</b> (R$1.76&nbsp;bn): Nuvem Soberana, Infraestrutura Nacional de Dados.</li>
+<li><b>Axis 4 &mdash; IA para a Inovação Empresarial</b> (R$13.79&nbsp;bn): national datacentres in the North/Northeast on renewable energy, startups fund. <span class="anchor">Aligned with NIB.</span></li>
+<li><b>Axis 5 &mdash; Apoio à Regulação e Governança</b> (R$103&nbsp;m): OBIA, algorithmic-transparency centre.</li>
+</ul>
+
+<h3>A8 &middot; Energy strategy</h3>
+<p class="appxmeta">MME / EPE &middot; long-term planning and the fuel transition.</p>
+<ul class="tight">
+<li><b>Planning:</b> PNE 2050 (revised toward 2055, ~88% renewable capacity, ~R$2&nbsp;tn investment); PDE 2035 (public consultation Feb 2026); PLANTE consolidating transition actions.</li>
+<li><b>Combustível do Futuro (Lei 14.993/2024):</b> green-diesel (PNDV), sustainable aviation fuel (ProBioQAV), biomethane; ethanol blend to E30 (2025); biodiesel toward B20 by 2030.</li>
+<li><b>Other:</b> Marco Legal do Hidrogênio de Baixa Emissão; regulated offshore wind; PROINFA; Luz para Todos in the Amazon.</li>
+</ul>
+
+<h3>A9 &middot; Critical &amp; strategic minerals</h3>
+<p class="appxmeta">MME / ANM / CNPM &middot; governance under construction.</p>
+<ul class="tight">
+<li><b>Framework:</b> strategic-minerals list (Resolução MME 2/2021); Política Pró-Minerais Estratégicos (Decreto 10.657/2021), prioritizing licensing of critical-mineral projects.</li>
+<li><b>New governance:</b> Conselho Nacional de Política Mineral installed 16 Oct 2025; Plano Nacional de Mineração 2025&ndash;2050 mandated; <b>PL 2780/2024</b> (Política Nacional de Minerais Críticos e Estratégicos) approved by the Câmara 6 May 2026, <i>pending in the Senate</i>; creates a Fundo Garantidor (R$2&nbsp;bn) and ~R$5&nbsp;bn in fiscal credits for in-country beneficiation.</li>
+<li><b>Assets:</b> niobium (CBMM/Araxá); rare earths (Serra Verde, Goiás); lithium (Vale do Jequitinhonha). <span class="anchor">Socio-environmental and Indigenous-land conflicts: see &sect;4.</span></li>
+</ul>
+
+<h3>A10 &middot; Digital &amp; data sovereignty</h3>
+<p class="appxmeta">MDIC / MGI &middot; 2025.</p>
+<ul class="tight">
+<li><b>REDATA</b> (MP 1.318/2025): zero-rates federal taxes on datacentre equipment in exchange for contrapartidas &mdash; 100% clean energy, water efficiency, &ge;10% capacity for the domestic market, 2% of investment in local R&amp;D; part of the Política Nacional de Data Centers (PNDC).</li>
+<li><b>Nuvem de Governo / Nuvem Soberana</b> (Serpro + Dataprev): public data kept under state control; 250+ federal bodies onboarded since 2025.</li>
+<li><b>Diagnosis:</b> only ~40% of Brazilian data processed in-country; US firms ~70% of the global cloud market.</li>
+</ul>
+
+<h3>A11 &middot; Social inclusion</h3>
+<p class="appxmeta">MDS and others &middot; the declared first priority.</p>
+<ul class="tight">
+<li><b>Brasil Sem Fome:</b> 80+ actions integrating 32 programmes; goal to exit the Hunger Map. Severe food insecurity fell to 3.2% of households (IBGE, 2024).</li>
+<li><b>Bolsa Família</b> (R$600 minimum, 21.4&nbsp;m families, R$685&nbsp;bn in the PPA); <b>Minha Casa Minha Vida</b> (2&nbsp;m+ homes by 2026); plus Farmácia Popular, Desenrola, Luz para Todos.</li>
+<li><b>Future of work:</b> transição justa and the PBIA&rsquo;s human-centred mandate against ~31.3&nbsp;m AI-exposed jobs.</li>
+</ul>
+
+<h3>A12 &middot; Foreign policy</h3>
+<p class="appxmeta">Itamaraty / Presidency &middot; active non-alignment.</p>
+<ul class="tight">
+<li><b>Posture:</b> não-alinhamento ativo and strategic autonomy;<sup class="ref"><a href="#r22">22</a></sup> South-South cooperation; reform of global governance; multipolarity.</li>
+<li><b>Platforms:</b> G20 presidency (2024, Global Alliance Against Hunger and Poverty); BRICS presidency (2025); COP30 in Belém (2025), the &ldquo;implementation COP&rdquo; (Belém Package / Global Mutirão).</li>
+<li><b>Signature deliverable:</b> the TFFF &mdash; US$4/ha of standing tropical forest, &ge;20% earmarked for Indigenous Peoples and Local Communities; &gt;US$6.7&nbsp;bn announced and 66-country Launch Declaration by 22 Nov 2025.</li>
+</ul>
+</section>
+
+</main>
+
+<footer class="col">
+<p>Working paper, prepared as an independent policy analysis. Method after Enserink et&nbsp;al. (2010).<sup class="ref"><a href="#r2">2</a></sup> The framing question is adapted from Arq Foundation (2026): how its European argument applies to a middle power outside the frontier.<sup class="ref"><a href="#r1">1</a></sup> Figures are the author&rsquo;s own. Several underlying facts (the AI law, the ANPD mandate, the Serra Verde transaction) remained unsettled at the time of writing and should be checked against current sources.</p>
+</footer>
+
+</div>
+</body>
+</html>
