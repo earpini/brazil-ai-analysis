@@ -60,6 +60,14 @@ ul.tight{margin:12px 0;padding-left:1.1em}
 ul.tight li{margin:7px 0}
 .anchor{font-family:var(--sans);font-size:12.5px;color:var(--ochre);font-weight:500}
 .anchorcell{color:var(--ochre);font-size:12px;line-height:1.35}
+main a[href^="http"],.refs a[href^="http"]{color:var(--green-d);text-decoration:none;border-bottom:1px solid rgba(47,111,79,.4)}
+main a[href^="http"]:hover,.refs a[href^="http"]:hover{border-bottom-color:var(--green-d)}
+.zoomcb{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+.figbox{position:relative;display:block;cursor:zoom-in}
+.figbox:hover::after{content:"Click to enlarge";position:absolute;top:8px;right:8px;background:rgba(34,39,46,.82);color:#fff;font-family:var(--sans);font-size:11px;line-height:1;padding:4px 7px;border-radius:4px;pointer-events:none}
+.zoomcb:checked + .figbox{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;padding:24px;background:rgba(20,24,28,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out;box-shadow:none;max-width:none;overflow:auto}
+.zoomcb:checked + .figbox svg{width:auto;height:auto;max-width:94vw;max-height:90vh;background:#fff;padding:14px;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.zoomcb:checked + .figbox::after{content:"\00d7";position:fixed;top:10px;right:22px;color:#fff;font-family:var(--sans);font-size:30px;line-height:1;background:none;padding:0;border-radius:0}
 .appxmeta{font-family:var(--sans);font-size:12.5px;color:var(--soft);margin:0 0 6px}
 #appendix h3{font-family:var(--sans);font-size:15px;color:var(--ink);margin:22px 0 2px;border-top:1px solid var(--line);padding-top:14px}
 .callout{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--soft);
@@ -70,7 +78,7 @@ ul.tight li{margin:7px 0}
   border-radius:6px;padding:16px 22px;margin:20px 0}
 /* ---- figures ---- */
 figure{margin:30px 0 14px}
-figure.wide{width:94vw;max-width:1140px;margin-left:50%;transform:translateX(-50%)}
+figure.wide{width:min(94vw,1140px);margin-left:calc(50% - min(47vw,570px))}
 .figbox{background:#fff;border:1px solid var(--line);border-radius:10px;
   padding:18px 16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02)}
 .figbox svg{display:block;width:100%;height:auto;max-height:none}
@@ -101,6 +109,7 @@ thead th{font-weight:600;text-align:left;vertical-align:bottom;
   padding:8px 10px;background:#faf9f5}
 tbody td,tbody th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody th{font-weight:600;text-align:left;width:1%;white-space:nowrap}
+table:not(.matrix) tbody th{white-space:normal;width:auto;min-width:7.5em}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:1.8px solid var(--ink)}
 td.c,th.c{text-align:center}
 .score{font-weight:700;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.6em;text-align:center;white-space:nowrap}
@@ -153,16 +162,18 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
       <span class="sub">A multi-actor systems analysis of Brazil&rsquo;s position in the global AI order</span>
     </h1>
     <p class="byline"><b>Ettore Arpini</b> &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; Draft for discussion</p>
-    <p class="abstract">Brazil cannot win the frontier AI race, and should stop framing its strategy as if it could. It holds something else: an almost fully renewable grid, the largest niobium and second-largest rare-earth reserves on earth, a regulated market of continental scale, an activist judiciary, and a record of convening the Global South. This paper treats the Brazilian federal government as the client and applies the Policy Analysis of Multi-Actor Systems framework<sup class="ref"><a href="#r2">2</a></sup> to a single question: how to convert those raw assets into negotiable leverage and coalition power. The diagnosis borrows the move that the Arq Foundation made for Europe<sup class="ref"><a href="#r1">1</a></sup> and re-registers it for a Global South middle power &mdash; <b>agency through leverage and coalitions, not through a frontier programme Brazil cannot fund.</b></p>
+    <p class="abstract">Brazil cannot win the frontier AI race, and should stop framing its strategy as if it could. It holds something else: an almost fully renewable grid, the largest niobium and second-largest rare-earth reserves on earth, a regulated market of continental scale, an activist judiciary, and a record of convening coalitions of countries outside the great powers. This paper treats the Brazilian federal government as the client and applies the Policy Analysis of Multi-Actor Systems framework<sup class="ref"><a href="#r2">2</a></sup> to a single question: how to convert those raw assets into negotiable leverage and coalition power. Brazil is the first case of a more general argument: outside the US&ndash;China frontier, the traditional middle powers and the supply-chain states that feed the AI stack gain more by coordinating than by racing alone. The diagnosis borrows the move that the Arq Foundation made for Europe<sup class="ref"><a href="#r1">1</a></sup> and re-registers it for a middle power outside the frontier &mdash; <b>agency through leverage and coalitions, not through a frontier programme Brazil cannot fund.</b></p>
   </div>
 </header>
 
 <main class="col">
 
 <section id="intro">
-<p class="lead">In June 2026 the Arq Foundation launched with an uncomfortable claim about Europe: that the continent consumes frontier AI it does not control, holds roughly five percent of global compute against the United States&rsquo; near-eighty, and will keep losing bargaining power unless it pools the leverage it still has with other middle powers.<sup class="ref"><a href="#r1">1</a></sup> The prescription was not to win the race. It was to build leverage from the upstream &ldquo;tech tree&rdquo; of chips, datacentres and energy, and to coordinate with states in the same position so that access cannot be revoked one capital at a time.</p>
+<p>The capability that matters most in AI is concentrating in two states. The United States and China hold the compute, the frontier labs and the capital behind them; everyone else largely consumes what they produce, on access they do not control. Concentration on that scale is its own risk. The worry is not only that a few firms and two governments set the terms of a general-purpose technology. It is that every other country inherits those terms: the prices, the rules, the choice of what gets built and for whom, with no seat where they are decided.</p>
 
-<p>The argument transfers to Brazil, with one correction. Where Arq writes in the register of frontier-catastrophic risk and European strategic autonomy, Brazil&rsquo;s political system responds to sovereignty, near-term harm, and development. The structural logic is the same. A state that cannot lead at the frontier can still refuse to be a price-taker, if it organises its assets and its partners deliberately. This paper works that logic through.</p>
+<p>A country outside that frontier has one realistic move. It will not win the race; the gap is measured in orders of magnitude and in a chip industry it does not have. What it can do is refuse to be a price-taker &mdash; by pooling leverage with states in the same position, and by writing multilateral rules before the terms harden. Middle powers are the states that rank below the great powers yet still shape outcomes through diplomatic, economic and multilateral weight; the category is contested, and it already stretches from Canada and South Korea to Brazil and Indonesia.<sup class="ref"><a href="#r36">36</a></sup> The coalition this paper has in mind is wider still. It includes those traditional middle powers, and it includes countries that are not middle powers by GDP or diplomacy yet hold a real stake in the AI stack: upstream, in energy, water, land, critical minerals and datacentre siting; in the middle and end layers, in model and application development; and on the demand side, in the large populations whose markets and data the frontier needs. A stake in the supply chain is leverage, wherever in the chain it sits. And the coalition is not only a bargaining bloc; it is a vehicle for peer-learning and cooperation among countries outside the frontier: shared compute and data, pooled safety research, regulatory approaches copied rather than reinvented.</p>
+
+<p>The <a href="https://www.arq.foundation/research/preparing-europe-for-transformative-ai">Arq Foundation</a> made a version of this case for Europe in June 2026: a continent that consumes frontier AI it does not control, holds roughly five percent of global compute against the United States&rsquo; near-eighty,<sup class="ref"><a href="#r21">21</a></sup> and keeps losing bargaining power unless it pools what leverage it has.<sup class="ref"><a href="#r1">1</a></sup> The argument is not specifically European. This paper is a first application of it to one country, Brazil, chosen because it sits at several points of the stack at once &mdash; minerals, clean energy, a continental market, a credible diplomatic network. One correction travels with it: where Arq writes in the register of frontier-catastrophic risk and European strategic autonomy, Brazil&rsquo;s politics responds to sovereignty, near-term harm and development. The structural logic is the same, and the method is built to travel. The same means&ndash;ends and actor analysis could be run for a coalition of these countries, traditional middle powers and supply-chain powers together.</p>
 
 <p>The client is the <b>Brazilian federal government</b>, taken at the level of the Presidency and the Casa Civil, which coordinates but does not command. That framing matters for the method: line ministries are not instruments of a unified actor but distinct actors with their own mandates, resources, and incentives. The Ministry of Science, Technology and Innovation (MCTI) owns the national AI plan and the supercomputing stock; Itamaraty owns multilateral reach; the economic bloc of MDIC, Fazenda, and BNDES owns the investment levers; the data-protection authority (ANPD) is slated to coordinate regulation it does not yet have the statute to enforce; and the Supreme Federal Court (STF) and the Superior Electoral Court (TSE) have become the country&rsquo;s de facto technology regulators while Congress stalls.<sup class="ref"><a href="#r5">5</a>,<a href="#r16">16</a>,<a href="#r17">17</a></sup> The fragmentation is itself part of the problem to be analysed.</p>
 
@@ -171,153 +182,167 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 
 <ul class="tight">
 <li><b>Neo-industrialization and productive sovereignty</b> &mdash; rebuild domestic capacity on green, digital, health and defense bases. <span class="anchor">NIB, ENCTI, Novo PAC, PPA Eixo II.</span></li>
-<li><b>Ecological transformation and just climate leadership</b> &mdash; reconcile growth with decarbonization, lead the Global South. <span class="anchor">Plano Clima (59&ndash;67% cut by 2035, net-zero 2050), Plano de Transforma&ccedil;&atilde;o Ecol&oacute;gica, TFFF.</span><sup class="ref"><a href="#r25">25</a></sup></li>
+<li><b>Ecological transformation and just climate leadership</b> &mdash; reconcile growth with decarbonization. <span class="anchor">Plano Clima (59&ndash;67% cut by 2035, net-zero 2050), Plano de Transforma&ccedil;&atilde;o Ecol&oacute;gica, TFFF.</span><sup class="ref"><a href="#r25">25</a></sup></li>
 <li><b>Technological, digital and data sovereignty</b> &mdash; control over data, compute and critical technologies. <span class="anchor">PBIA, REDATA/PNDC, Nuvem Soberana, NIB Missions 4 &amp; 6.</span></li>
 <li><b>Social inclusion and the end of hunger and inequality</b> &mdash; the declared first priority. <span class="anchor">Brasil Sem Fome, Bolsa Fam&iacute;lia, Minha Casa Minha Vida, PPA Eixo I.</span><sup class="ref"><a href="#r29">29</a></sup></li>
 <li><b>Energy transition as a development asset</b> &mdash; leverage the clean matrix for industry and exports. <span class="anchor">PNE/PDE, Combust&iacute;vel do Futuro, the ~88% renewable grid.</span><sup class="ref"><a href="#r33">33</a></sup></li>
-<li><b>National sovereignty and an autonomous foreign policy</b> &mdash; strategic autonomy, multipolarity, Global South leadership. <span class="anchor">Active non-alignment, G20/BRICS/COP30, critical-minerals policy.</span></li>
+<li><b>National sovereignty and an autonomous foreign policy</b> &mdash; strategic autonomy, multipolarity, middle-power leadership. <span class="anchor">Active non-alignment, G20/BRICS/COP30, critical-minerals policy.</span></li>
 </ul>
 
-<p>An AI-leverage strategy sits naturally inside objectives 1, 3 and 5. In the government&rsquo;s own framing it is industrial policy, digital sovereignty and a use for the clean grid, and the means in this paper map onto real instruments rather than inventing new ones. It collides with 2 and 4 wherever leverage is pursued by extraction. Mining the critical minerals that give Brazil its bargaining power means opening lithium and rare-earth frontiers in the Jequitinhonha valley and toward the Amazon, on Indigenous and quilombola land and scarce water;<sup class="ref"><a href="#r30">30</a>,<a href="#r31">31</a></sup> siting the datacentres that host sovereign compute means drawing energy and water the climate and water-security goals have already claimed.<sup class="ref"><a href="#r32">32</a></sup> The strategy is therefore bounded. It is worth pursuing only where it stays consistent with the emissions band, the territorial rights and the just-transition commitments Brazil has set itself. Section&nbsp;4 takes those conflicts up directly; criterion C6 carries them through the scoring.</p>
+<p>The strategy advances four of the six macro-objectives and is bounded by two. It advances technological, digital and data sovereignty, its home; neo-industrialisation, through AI-modernised industry; the energy transition, where the clean grid becomes a bargaining and export asset; and the autonomous foreign policy the coalition is built to serve. In the government&rsquo;s own framing the means map onto real instruments rather than inventing new ones. It collides with the other two, ecological transformation and social inclusion, wherever leverage is pursued by extraction. Mining the critical minerals that give Brazil its bargaining power means opening lithium and rare-earth frontiers in the Jequitinhonha valley and toward the Amazon, on Indigenous and quilombola land and scarce water;<sup class="ref"><a href="#r30">30</a>,<a href="#r31">31</a></sup> siting the datacentres that host sovereign compute means drawing energy and water the climate and water-security goals have already claimed.<sup class="ref"><a href="#r32">32</a></sup> The strategy is therefore bounded. It is worth pursuing only where it stays consistent with the emissions band, the territorial rights and the just-transition commitments Brazil has set itself. Section&nbsp;4 takes those conflicts up directly; criterion C6 carries them through the scoring. What this paper does not do is deliver the energy transition, end hunger, or run ecological transformation as ends in themselves: those are separate branches of the national project, and they enter here only as assets the strategy draws on or bounds it must respect.</p>
 
-<p>The analysis follows the sequence set out by Enserink and colleagues.<sup class="ref"><a href="#r2">2</a></sup> Section&nbsp;1 demarcates the problem through a means&ndash;ends analysis, selects a focal objective, and derives criteria. Section&nbsp;2 builds the system diagram. Section&nbsp;3 scores the policy options qualitatively and tests them against scenarios. Section&nbsp;4 surfaces the conflicts between the strategy and Brazil&rsquo;s other commitments, and the bounds they impose. Section&nbsp;5 turns to actors and institutions. Section&nbsp;6 integrates the views in a multi-actor system diagram. Section&nbsp;7 reflects on the roles played and the limits of the exercise. An appendix sets out the axes of each national plan.</p>
+<p>The analysis follows the sequence set out by Enserink and colleagues.<sup class="ref"><a href="#r2">2</a></sup> Section&nbsp;1 demarcates the problem through a means&ndash;ends analysis, selects a focal objective, and derives criteria. Section&nbsp;2 builds the system diagram. Section&nbsp;3 scores the policy options qualitatively and tests them against scenarios. Section&nbsp;4 surfaces the conflicts between the strategy and Brazil&rsquo;s other commitments, and the bounds they impose. Section&nbsp;5 turns to actors and institutions. Section&nbsp;6 integrates the views in a multi-actor system diagram. Section&nbsp;7 sketches how the same analysis would generalise to a middle-power coalition. Section&nbsp;8 reflects on the roles played and the limits of the exercise. An appendix sets out the axes of each national plan.</p>
 </section>
 
 <section id="s1">
 <h2><span class="num">1</span><span>Problem demarcation, objectives and criteria</span></h2>
 
 <h3><span class="num">1.1</span>Means&ndash;ends analysis and focal objective</h3>
-<p>The fundamental objective from which everything else hangs is a prosperous, sovereign, and secure future for Brazilians. Three sub-objectives serve it: inclusive economic development, national security and democratic sovereignty, and the one this paper follows, securing Brazil&rsquo;s agency over its AI-driven future. That branch decomposes into three means: building sovereign AI capacity, governing AI and containing its harms, and building international AI leverage and coalitions (Figure&nbsp;1).</p>
+<p>The fundamental objective from which everything else hangs is a prosperous, sovereign, and secure future for Brazilians, and the national project&rsquo;s six macro-objectives serve it (Figure&nbsp;1). The branch this paper develops is technological, digital and data sovereignty, the objective of securing Brazil&rsquo;s agency over its AI-driven future. It decomposes into three means: building sovereign AI capacity, governing AI and containing its harms, and building international AI leverage and coalitions. The other five macro-objectives stay in the tree as context: three the strategy advances, two it must not set back.</p>
 
 <p>Selecting the focal objective is a choice, and it carries the argument. Building sovereign capacity at the frontier is the option Brazil is most tempted by and least able to afford. The flagship asset, the upgraded Santos Dumont supercomputer, reached 18.85 petaflops in 2025, the fastest research machine in Latin America.<sup class="ref"><a href="#r6">6</a></sup> A frontier training run is two orders of magnitude beyond it. The domestic chip programme collapsed with CEITEC, so there is no closing that gap soon. And the national AI plan&rsquo;s R$23&nbsp;billion is real money spread thin across five axes.<sup class="ref"><a href="#r3">3</a></sup> Governing harms is necessary, but it is already being done, and not by the client: the STF rewrote platform-liability law in 2025 and the TSE wrote some of the world&rsquo;s most detailed rules on electoral AI without waiting for a statute.<sup class="ref"><a href="#r16">16</a>,<a href="#r17">17</a></sup> What remains underexploited, and what Brazil is comparatively well placed to do, is to convert the assets it actually holds into leverage and to organise partners around it. That is the focal objective.</p>
 
 <figure class="wide">
-  <div class="figbox"><svg
- viewBox="0.00 0.00 1847.00 294.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 290)">
+  <input class="zoomcb" id="zf1" type="checkbox"><label class="figbox" for="zf1"><svg width="1832.00" height="296.00"
+ viewBox="0.00 0.00 1832.00 296.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 292)">
 <title>M</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-290 1843,-290 1843,4 -4,4"/>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-292 1828,-292 1828,4 -4,4"/>
 <!-- FUND -->
 <g id="node1" class="node">
 <title>FUND</title>
-<path fill="#eef0f2" stroke="#3a414a" stroke-width="1.3" d="M850,-286C850,-286 647,-286 647,-286 641,-286 635,-280 635,-274 635,-274 635,-260 635,-260 635,-254 641,-248 647,-248 647,-248 850,-248 850,-248 856,-248 862,-254 862,-260 862,-260 862,-274 862,-274 862,-280 856,-286 850,-286"/>
-<text text-anchor="start" x="647" y="-270.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Provide a prosperous, sovereign and</text>
-<text text-anchor="start" x="673.5" y="-258.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">secure future for Brazilians</text>
+<path fill="#eef0f2" stroke="#3a414a" stroke-width="1.3" d="M930,-288C930,-288 727,-288 727,-288 721,-288 715,-282 715,-276 715,-276 715,-262 715,-262 715,-256 721,-250 727,-250 727,-250 930,-250 930,-250 936,-250 942,-256 942,-262 942,-262 942,-276 942,-276 942,-282 936,-288 930,-288"/>
+<text text-anchor="start" x="727" y="-272.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Provide a prosperous, sovereign and</text>
+<text text-anchor="start" x="753.5" y="-260.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">secure future for Brazilians</text>
 </g>
-<!-- ECON -->
+<!-- O1 -->
 <g id="node2" class="node">
-<title>ECON</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M490,-208C490,-208 365,-208 365,-208 359,-208 353,-202 353,-196 353,-196 353,-178 353,-178 353,-172 359,-166 365,-166 365,-166 490,-166 490,-166 496,-166 502,-172 502,-178 502,-178 502,-196 502,-196 502,-202 496,-208 490,-208"/>
-<text text-anchor="start" x="378" y="-194.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Promote inclusive</text>
-<text text-anchor="start" x="363" y="-183.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">economic development</text>
-<text text-anchor="start" x="403.5" y="-174.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PPA I–II · NIB</text>
+<title>O1</title>
+<path fill="#dde6f1" stroke="#36527d" stroke-width="1.2" d="M447.5,-210C447.5,-210 309.5,-210 309.5,-210 303.5,-210 297.5,-204 297.5,-198 297.5,-198 297.5,-178 297.5,-178 297.5,-172 303.5,-166 309.5,-166 309.5,-166 447.5,-166 447.5,-166 453.5,-166 459.5,-172 459.5,-178 459.5,-178 459.5,-198 459.5,-198 459.5,-204 453.5,-210 447.5,-210"/>
+<text text-anchor="start" x="315.5" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Neo&#45;industrialisation &amp;</text>
+<text text-anchor="start" x="314.5" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">productive sovereignty</text>
+<text text-anchor="start" x="307.5" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">advanced · AI&#45;modernised industry</text>
 </g>
-<!-- ECON&#45;&gt;FUND -->
+<!-- O1&#45;&gt;FUND -->
 <g id="edge1" class="edge">
-<title>ECON&#45;&gt;FUND</title>
-<path fill="none" stroke="#5a626b" d="M502.36,-206.19C552.01,-218.26 617.14,-234.08 667.92,-246.42"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="667.51,-248.66 674.36,-247.98 668.58,-244.24 667.51,-248.66"/>
+<title>O1&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M459.96,-208.87C461.82,-209.26 463.67,-209.63 465.5,-210 545.98,-226.12 637.2,-240.68 708.07,-251.18"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="708.1,-253.48 714.86,-252.18 708.77,-248.98 708.1,-253.48"/>
 </g>
-<!-- AGEN -->
+<!-- O2 -->
 <g id="node3" class="node">
-<title>AGEN</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M823.5,-208C823.5,-208 673.5,-208 673.5,-208 667.5,-208 661.5,-202 661.5,-196 661.5,-196 661.5,-178 661.5,-178 661.5,-172 667.5,-166 673.5,-166 673.5,-166 823.5,-166 823.5,-166 829.5,-166 835.5,-172 835.5,-178 835.5,-178 835.5,-196 835.5,-196 835.5,-202 829.5,-208 823.5,-208"/>
-<text text-anchor="start" x="671.5" y="-194.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Secure Brazil&#39;s agency over</text>
-<text text-anchor="start" x="697" y="-183.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">its AI&#45;driven future</text>
-<text text-anchor="start" x="702.5" y="-174.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">soberania tecnológica</text>
+<title>O2</title>
+<path fill="#dcebe1" stroke="#2f6f4f" stroke-width="1.3" d="M633,-210C633,-210 484,-210 484,-210 478,-210 472,-204 472,-198 472,-198 472,-178 472,-178 472,-172 478,-166 484,-166 484,-166 633,-166 633,-166 639,-166 645,-172 645,-178 645,-178 645,-198 645,-198 645,-204 639,-210 633,-210"/>
+<text text-anchor="start" x="482" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Ecological transformation &amp;</text>
+<text text-anchor="start" x="495.5" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">just climate leadership</text>
+<text text-anchor="start" x="507.5" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">bounds the strategy (C6)</text>
 </g>
-<!-- AGEN&#45;&gt;FUND -->
+<!-- O2&#45;&gt;FUND -->
 <g id="edge2" class="edge">
-<title>AGEN&#45;&gt;FUND</title>
-<path fill="none" stroke="#5a626b" d="M748.5,-208.09C748.5,-218.16 748.5,-230.45 748.5,-241.11"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="746.23,-241.35 748.5,-247.85 750.78,-241.35 746.23,-241.35"/>
+<title>O2&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M630.5,-210.07C670.83,-221.87 720.84,-236.5 760.5,-248.11"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="759.9,-250.3 766.78,-249.94 761.18,-245.93 759.9,-250.3"/>
 </g>
-<!-- SEC -->
+<!-- O3 -->
 <g id="node4" class="node">
-<title>SEC</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1239.5,-208C1239.5,-208 1091.5,-208 1091.5,-208 1085.5,-208 1079.5,-202 1079.5,-196 1079.5,-196 1079.5,-178 1079.5,-178 1079.5,-172 1085.5,-166 1091.5,-166 1091.5,-166 1239.5,-166 1239.5,-166 1245.5,-166 1251.5,-172 1251.5,-178 1251.5,-178 1251.5,-196 1251.5,-196 1251.5,-202 1245.5,-208 1239.5,-208"/>
-<text text-anchor="start" x="1089.5" y="-194.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Safeguard national security</text>
-<text text-anchor="start" x="1094" y="-183.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">&amp; democratic sovereignty</text>
-<text text-anchor="start" x="1132" y="-174.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">END/PND · PPA III</text>
+<title>O3</title>
+<path fill="white" stroke="#2f6f4f" stroke-width="2" d="M811.5,-210C811.5,-210 669.5,-210 669.5,-210 663.5,-210 657.5,-204 657.5,-198 657.5,-198 657.5,-178 657.5,-178 657.5,-172 663.5,-166 669.5,-166 669.5,-166 811.5,-166 811.5,-166 817.5,-166 823.5,-172 823.5,-178 823.5,-178 823.5,-198 823.5,-198 823.5,-204 817.5,-210 811.5,-210"/>
+<text text-anchor="start" x="677" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">Technological, digital &amp;</text>
+<text text-anchor="start" x="693.5" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">data sovereignty</text>
+<text text-anchor="start" x="667.5" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">focal · agency over Brazil’s AI future</text>
 </g>
-<!-- SEC&#45;&gt;FUND -->
+<!-- O3&#45;&gt;FUND -->
 <g id="edge3" class="edge">
-<title>SEC&#45;&gt;FUND</title>
-<path fill="none" stroke="#5a626b" d="M1079.35,-204.11C1013.16,-216.5 921.51,-233.64 851.45,-246.74"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="850.71,-244.57 844.74,-248 851.55,-249.04 850.71,-244.57"/>
+<title>O3&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M764.08,-210.17C776.2,-221.05 790.97,-234.31 803.31,-245.39"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="802.08,-247.34 808.44,-249.99 805.12,-243.95 802.08,-247.34"/>
+</g>
+<!-- O4 -->
+<g id="node5" class="node">
+<title>O4</title>
+<path fill="#dcebe1" stroke="#2f6f4f" stroke-width="1.3" d="M985.5,-210C985.5,-210 847.5,-210 847.5,-210 841.5,-210 835.5,-204 835.5,-198 835.5,-198 835.5,-178 835.5,-178 835.5,-172 841.5,-166 847.5,-166 847.5,-166 985.5,-166 985.5,-166 991.5,-166 997.5,-172 997.5,-178 997.5,-178 997.5,-198 997.5,-198 997.5,-204 991.5,-210 985.5,-210"/>
+<text text-anchor="start" x="845.5" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Social inclusion &amp; the end</text>
+<text text-anchor="start" x="849" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">of hunger and inequality</text>
+<text text-anchor="start" x="865.5" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">bounds the strategy (C6)</text>
+</g>
+<!-- O4&#45;&gt;FUND -->
+<g id="edge4" class="edge">
+<title>O4&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M892.92,-210.17C880.8,-221.05 866.03,-234.31 853.69,-245.39"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="851.88,-243.95 848.56,-249.99 854.92,-247.34 851.88,-243.95"/>
+</g>
+<!-- O5 -->
+<g id="node6" class="node">
+<title>O5</title>
+<path fill="#dde6f1" stroke="#36527d" stroke-width="1.2" d="M1145,-210C1145,-210 1022,-210 1022,-210 1016,-210 1010,-204 1010,-198 1010,-198 1010,-178 1010,-178 1010,-172 1016,-166 1022,-166 1022,-166 1145,-166 1145,-166 1151,-166 1157,-172 1157,-178 1157,-178 1157,-198 1157,-198 1157,-204 1151,-210 1145,-210"/>
+<text text-anchor="start" x="1027.5" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Energy transition as</text>
+<text text-anchor="start" x="1025" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">a development asset</text>
+<text text-anchor="start" x="1020" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">advanced · clean&#45;grid leverage</text>
+</g>
+<!-- O5&#45;&gt;FUND -->
+<g id="edge5" class="edge">
+<title>O5&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M1015.5,-210.07C977.56,-221.82 930.57,-236.38 893.18,-247.96"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="892.33,-245.84 886.79,-249.94 893.67,-250.19 892.33,-245.84"/>
+</g>
+<!-- O6 -->
+<g id="node7" class="node">
+<title>O6</title>
+<path fill="#dde6f1" stroke="#36527d" stroke-width="1.2" d="M1324,-210C1324,-210 1181,-210 1181,-210 1175,-210 1169,-204 1169,-198 1169,-198 1169,-178 1169,-178 1169,-172 1175,-166 1181,-166 1181,-166 1324,-166 1324,-166 1330,-166 1336,-172 1336,-178 1336,-178 1336,-198 1336,-198 1336,-204 1330,-210 1324,-210"/>
+<text text-anchor="start" x="1189" y="-195.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">National sovereignty &amp;</text>
+<text text-anchor="start" x="1179" y="-184.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">autonomous foreign policy</text>
+<text text-anchor="start" x="1192" y="-175.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">advanced · coalition leverage</text>
+</g>
+<!-- O6&#45;&gt;FUND -->
+<g id="edge6" class="edge">
+<title>O6&#45;&gt;FUND</title>
+<path fill="none" stroke="#5a626b" d="M1168.7,-208.72C1166.61,-209.16 1164.54,-209.58 1162.5,-210 1091.83,-224.37 1012.28,-238.27 948.55,-248.86"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="948.08,-246.63 942.04,-249.94 948.83,-251.12 948.08,-246.63"/>
 </g>
 <!-- CAP -->
-<g id="node5" class="node">
+<g id="node8" class="node">
 <title>CAP</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M506.5,-125C506.5,-125 384.5,-125 384.5,-125 378.5,-125 372.5,-119 372.5,-113 372.5,-113 372.5,-95 372.5,-95 372.5,-89 378.5,-83 384.5,-83 384.5,-83 506.5,-83 506.5,-83 512.5,-83 518.5,-89 518.5,-95 518.5,-95 518.5,-113 518.5,-113 518.5,-119 512.5,-125 506.5,-125"/>
-<text text-anchor="start" x="403" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Build sovereign</text>
-<text text-anchor="start" x="415" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">AI capacity</text>
-<text text-anchor="start" x="382.5" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PBIA · ENCTI · Nuvem Soberana</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M415.5,-125C415.5,-125 293.5,-125 293.5,-125 287.5,-125 281.5,-119 281.5,-113 281.5,-113 281.5,-95 281.5,-95 281.5,-89 287.5,-83 293.5,-83 293.5,-83 415.5,-83 415.5,-83 421.5,-83 427.5,-89 427.5,-95 427.5,-95 427.5,-113 427.5,-113 427.5,-119 421.5,-125 415.5,-125"/>
+<text text-anchor="start" x="312" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Build sovereign</text>
+<text text-anchor="start" x="324" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">AI capacity</text>
+<text text-anchor="start" x="291.5" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PBIA · ENCTI · Nuvem Soberana</text>
 </g>
-<!-- CAP&#45;&gt;AGEN -->
-<g id="edge6" class="edge">
-<title>CAP&#45;&gt;AGEN</title>
-<path fill="none" stroke="#5a626b" d="M518.85,-124.61C563.59,-136.57 620.87,-151.88 667.02,-164.22"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="666.59,-166.46 673.46,-165.94 667.77,-162.06 666.59,-166.46"/>
+<!-- CAP&#45;&gt;O3 -->
+<g id="edge7" class="edge">
+<title>CAP&#45;&gt;O3</title>
+<path fill="none" stroke="#5a626b" d="M427.6,-119.51C487.57,-131.55 574.65,-149.34 650.5,-166 650.64,-166.03 650.77,-166.06 650.91,-166.09"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="650.32,-168.29 657.16,-167.47 651.31,-163.85 650.32,-168.29"/>
 </g>
 <!-- GOV -->
-<g id="node6" class="node">
+<g id="node9" class="node">
 <title>GOV</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M795,-125C795,-125 702,-125 702,-125 696,-125 690,-119 690,-113 690,-113 690,-95 690,-95 690,-89 696,-83 702,-83 702,-83 795,-83 795,-83 801,-83 807,-89 807,-95 807,-95 807,-113 807,-113 807,-119 801,-125 795,-125"/>
-<text text-anchor="start" x="709" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Govern AI and</text>
-<text text-anchor="start" x="700" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">contain its harms</text>
-<text text-anchor="start" x="706.5" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PL 2338 · ANPD · TSE</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M787,-125C787,-125 694,-125 694,-125 688,-125 682,-119 682,-113 682,-113 682,-95 682,-95 682,-89 688,-83 694,-83 694,-83 787,-83 787,-83 793,-83 799,-89 799,-95 799,-95 799,-113 799,-113 799,-119 793,-125 787,-125"/>
+<text text-anchor="start" x="701" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Govern AI and</text>
+<text text-anchor="start" x="692" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">contain its harms</text>
+<text text-anchor="start" x="698.5" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PL 2338 · ANPD · TSE</text>
 </g>
-<!-- GOV&#45;&gt;AGEN -->
-<g id="edge7" class="edge">
-<title>GOV&#45;&gt;AGEN</title>
-<path fill="none" stroke="#5a626b" d="M748.5,-125.02C748.5,-135.34 748.5,-148.07 748.5,-159.22"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="746.23,-159.43 748.5,-165.93 750.78,-159.43 746.23,-159.43"/>
+<!-- GOV&#45;&gt;O3 -->
+<g id="edge8" class="edge">
+<title>GOV&#45;&gt;O3</title>
+<path fill="none" stroke="#5a626b" d="M740.5,-125.27C740.5,-135.48 740.5,-148.02 740.5,-159.13"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="738.23,-159.32 740.5,-165.82 742.78,-159.32 738.23,-159.32"/>
 </g>
 <!-- LEV -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>LEV</title>
-<path fill="#dcebe1" stroke="#2f6f4f" stroke-width="2" d="M1301,-126C1301,-126 1176,-126 1176,-126 1170,-126 1164,-120 1164,-114 1164,-114 1164,-94 1164,-94 1164,-88 1170,-82 1176,-82 1176,-82 1301,-82 1301,-82 1307,-82 1313,-88 1313,-94 1313,-94 1313,-114 1313,-114 1313,-120 1307,-126 1301,-126"/>
-<text text-anchor="start" x="1181" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">Build international AI</text>
-<text text-anchor="start" x="1174" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">leverage and coalitions</text>
-<text text-anchor="start" x="1181" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Itamaraty · BRICS/G20 · TFFF</text>
+<path fill="white" stroke="#2f6f4f" stroke-width="2" d="M1373,-126C1373,-126 1248,-126 1248,-126 1242,-126 1236,-120 1236,-114 1236,-114 1236,-94 1236,-94 1236,-88 1242,-82 1248,-82 1248,-82 1373,-82 1373,-82 1379,-82 1385,-88 1385,-94 1385,-94 1385,-114 1385,-114 1385,-120 1379,-126 1373,-126"/>
+<text text-anchor="start" x="1253" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">Build international AI</text>
+<text text-anchor="start" x="1246" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2f6f4f">leverage and coalitions</text>
+<text text-anchor="start" x="1253" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Itamaraty · BRICS/G20 · TFFF</text>
 </g>
-<!-- LEV&#45;&gt;AGEN -->
-<g id="edge8" class="edge">
-<title>LEV&#45;&gt;AGEN</title>
-<path fill="none" stroke="#5a626b" d="M1163.81,-117.35C1077.61,-131.6 935.72,-155.05 842.19,-170.51"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="841.58,-168.31 835.54,-171.61 842.32,-172.8 841.58,-168.31"/>
-</g>
-<!-- ec1 -->
-<g id="node8" class="node">
-<title>ec1</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M346,-125C346,-125 217,-125 217,-125 211,-125 205,-119 205,-113 205,-113 205,-95 205,-95 205,-89 211,-83 217,-83 217,-83 346,-83 346,-83 352,-83 358,-89 358,-95 358,-95 358,-113 358,-113 358,-119 352,-125 346,-125"/>
-<text text-anchor="start" x="222.5" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Modernise industry &amp;</text>
-<text text-anchor="start" x="215" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">services via AI adoption</text>
-<text text-anchor="start" x="254" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">NIB Mission 4</text>
-</g>
-<!-- ec1&#45;&gt;ECON -->
-<g id="edge4" class="edge">
-<title>ec1&#45;&gt;ECON</title>
-<path fill="none" stroke="#5a626b" d="M317.59,-125.02C338.12,-136.41 363.94,-150.74 385.39,-162.64"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="384.53,-164.76 391.32,-165.93 386.74,-160.78 384.53,-164.76"/>
-</g>
-<!-- se1 -->
-<g id="node9" class="node">
-<title>se1</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1451.5,-125C1451.5,-125 1339.5,-125 1339.5,-125 1333.5,-125 1327.5,-119 1327.5,-113 1327.5,-113 1327.5,-95 1327.5,-95 1327.5,-89 1333.5,-83 1339.5,-83 1339.5,-83 1451.5,-83 1451.5,-83 1457.5,-83 1463.5,-89 1463.5,-95 1463.5,-95 1463.5,-113 1463.5,-113 1463.5,-119 1457.5,-125 1451.5,-125"/>
-<text text-anchor="start" x="1356" y="-111.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Secure critical</text>
-<text text-anchor="start" x="1337.5" y="-100.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">infrastructure &amp; data</text>
-<text text-anchor="start" x="1367.5" y="-91.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">REDATA/PNDC</text>
-</g>
-<!-- se1&#45;&gt;SEC -->
-<g id="edge5" class="edge">
-<title>se1&#45;&gt;SEC</title>
-<path fill="none" stroke="#5a626b" d="M1338.65,-125.02C1305.33,-136.75 1263.19,-151.6 1228.82,-163.7"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1227.87,-161.62 1222.5,-165.93 1229.38,-165.91 1227.87,-161.62"/>
+<!-- LEV&#45;&gt;O3 -->
+<g id="edge9" class="edge">
+<title>LEV&#45;&gt;O3</title>
+<path fill="none" stroke="#5a626b" d="M1235.97,-111.99C1142.5,-121.31 977.31,-139.61 830.36,-165.88"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="829.82,-163.67 823.82,-167.06 830.62,-168.15 829.82,-163.67"/>
 </g>
 <!-- c1 -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>c1</title>
 <path fill="white" stroke="#3a414a" stroke-width="1.1" d="M159,-42C159,-42 12,-42 12,-42 6,-42 0,-36 0,-30 0,-30 0,-12 0,-12 0,-6 6,0 12,0 12,0 159,0 159,0 165,0 171,-6 171,-12 171,-12 171,-30 171,-30 171,-36 165,-42 159,-42"/>
 <text text-anchor="start" x="10" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Expand sovereign compute</text>
@@ -325,155 +350,155 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <text text-anchor="start" x="28.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PBIA Axis 1 · Santos Dumont</text>
 </g>
 <!-- c1&#45;&gt;CAP -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>c1&#45;&gt;CAP</title>
-<path fill="none" stroke="#5a626b" d="M171.2,-40.64C173.32,-41.1 175.42,-41.55 177.5,-42 260.58,-59.92 281.79,-62.44 364.5,-82 364.82,-82.08 365.14,-82.15 365.46,-82.23"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="365.39,-84.55 372.24,-83.86 366.45,-80.13 365.39,-84.55"/>
+<path fill="none" stroke="#5a626b" d="M151.99,-42.02C191.28,-53.85 241.06,-68.84 281.44,-81"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="280.96,-83.23 287.84,-82.93 282.27,-78.87 280.96,-83.23"/>
 </g>
 <!-- c2 -->
-<g id="node11" class="node">
+<g id="node12" class="node">
 <title>c2</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M340,-42C340,-42 197,-42 197,-42 191,-42 185,-36 185,-30 185,-30 185,-12 185,-12 185,-6 191,0 197,0 197,0 340,0 340,0 346,0 352,-6 352,-12 352,-12 352,-30 352,-30 352,-36 346,-42 340,-42"/>
-<text text-anchor="start" x="195" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Develop domestic models,</text>
-<text text-anchor="start" x="232" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">data &amp; talent</text>
-<text text-anchor="start" x="227" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PBIA Axis 2 · LLMs PT</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M338,-42C338,-42 195,-42 195,-42 189,-42 183,-36 183,-30 183,-30 183,-12 183,-12 183,-6 189,0 195,0 195,0 338,0 338,0 344,0 350,-6 350,-12 350,-12 350,-30 350,-30 350,-36 344,-42 338,-42"/>
+<text text-anchor="start" x="193" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Develop domestic models,</text>
+<text text-anchor="start" x="230" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">data &amp; talent</text>
+<text text-anchor="start" x="225" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">PBIA Axis 2 · LLMs PT</text>
 </g>
 <!-- c2&#45;&gt;CAP -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>c2&#45;&gt;CAP</title>
-<path fill="none" stroke="#5a626b" d="M312.25,-42.02C337.46,-53.56 369.25,-68.1 395.45,-80.1"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="394.78,-82.29 401.64,-82.93 396.67,-78.15 394.78,-82.29"/>
+<path fill="none" stroke="#5a626b" d="M288.25,-42.02C300.2,-53.02 315.13,-66.76 327.78,-78.41"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="326.37,-80.2 332.69,-82.93 329.45,-76.85 326.37,-80.2"/>
 </g>
 <!-- c3 -->
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>c3</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M513,-42C513,-42 378,-42 378,-42 372,-42 366,-36 366,-30 366,-30 366,-12 366,-12 366,-6 372,0 378,0 378,0 513,0 513,0 519,0 525,-6 525,-12 525,-12 525,-30 525,-30 525,-36 519,-42 513,-42"/>
-<text text-anchor="start" x="376" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Leverage clean energy &amp;</text>
-<text text-anchor="start" x="398.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">datacentre siting</text>
-<text text-anchor="start" x="382" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">REDATA · PNE · Comb. do Futuro</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M509,-42C509,-42 374,-42 374,-42 368,-42 362,-36 362,-30 362,-30 362,-12 362,-12 362,-6 368,0 374,0 374,0 509,0 509,0 515,0 521,-6 521,-12 521,-12 521,-30 521,-30 521,-36 515,-42 509,-42"/>
+<text text-anchor="start" x="372" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Leverage clean energy &amp;</text>
+<text text-anchor="start" x="394.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">datacentre siting</text>
+<text text-anchor="start" x="378" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">REDATA · PNE · Comb. do Futuro</text>
 </g>
 <!-- c3&#45;&gt;CAP -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>c3&#45;&gt;CAP</title>
-<path fill="none" stroke="#5a626b" d="M445.5,-42.02C445.5,-52.34 445.5,-65.07 445.5,-76.22"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="443.23,-76.43 445.5,-82.93 447.78,-76.43 443.23,-76.43"/>
+<path fill="none" stroke="#5a626b" d="M419.99,-42.02C408.18,-53.02 393.42,-66.76 380.91,-78.41"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="379.27,-76.83 376.06,-82.93 382.37,-80.16 379.27,-76.83"/>
 </g>
 <!-- g1 -->
-<g id="node13" class="node">
+<g id="node14" class="node">
 <title>g1</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M653.5,-42C653.5,-42 551.5,-42 551.5,-42 545.5,-42 539.5,-36 539.5,-30 539.5,-30 539.5,-12 539.5,-12 539.5,-6 545.5,0 551.5,0 551.5,0 653.5,0 653.5,0 659.5,0 665.5,-6 665.5,-12 665.5,-12 665.5,-30 665.5,-30 665.5,-36 659.5,-42 653.5,-42"/>
-<text text-anchor="start" x="549.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Enact risk&#45;based AI</text>
-<text text-anchor="start" x="549.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">law (PL 2338/2023)</text>
-<text text-anchor="start" x="569" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Senado/Câmara</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M647.5,-42C647.5,-42 545.5,-42 545.5,-42 539.5,-42 533.5,-36 533.5,-30 533.5,-30 533.5,-12 533.5,-12 533.5,-6 539.5,0 545.5,0 545.5,0 647.5,0 647.5,0 653.5,0 659.5,-6 659.5,-12 659.5,-12 659.5,-30 659.5,-30 659.5,-36 653.5,-42 647.5,-42"/>
+<text text-anchor="start" x="543.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Enact risk&#45;based AI</text>
+<text text-anchor="start" x="543.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">law (PL 2338/2023)</text>
+<text text-anchor="start" x="563" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Senado/Câmara</text>
 </g>
 <!-- g1&#45;&gt;GOV -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>g1&#45;&gt;GOV</title>
-<path fill="none" stroke="#5a626b" d="M638.59,-42.02C659.12,-53.41 684.94,-67.74 706.39,-79.64"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="705.53,-81.76 712.32,-82.93 707.74,-77.78 705.53,-81.76"/>
+<path fill="none" stroke="#5a626b" d="M632.1,-42.02C652.35,-53.41 677.81,-67.74 698.97,-79.64"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="698.03,-81.72 704.81,-82.93 700.27,-77.76 698.03,-81.72"/>
 </g>
 <!-- g2 -->
-<g id="node14" class="node">
+<g id="node15" class="node">
 <title>g2</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M805.5,-42C805.5,-42 691.5,-42 691.5,-42 685.5,-42 679.5,-36 679.5,-30 679.5,-30 679.5,-12 679.5,-12 679.5,-6 685.5,0 691.5,0 691.5,0 805.5,0 805.5,0 811.5,0 817.5,-6 817.5,-12 817.5,-12 817.5,-30 817.5,-30 817.5,-36 811.5,-42 805.5,-42"/>
-<text text-anchor="start" x="689.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Regulate platforms &amp;</text>
-<text text-anchor="start" x="701.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">protect elections</text>
-<text text-anchor="start" x="729.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">STF · TSE</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M797.5,-42C797.5,-42 683.5,-42 683.5,-42 677.5,-42 671.5,-36 671.5,-30 671.5,-30 671.5,-12 671.5,-12 671.5,-6 677.5,0 683.5,0 683.5,0 797.5,0 797.5,0 803.5,0 809.5,-6 809.5,-12 809.5,-12 809.5,-30 809.5,-30 809.5,-36 803.5,-42 797.5,-42"/>
+<text text-anchor="start" x="681.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Regulate platforms &amp;</text>
+<text text-anchor="start" x="693.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">protect elections</text>
+<text text-anchor="start" x="721.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">STF · TSE</text>
 </g>
 <!-- g2&#45;&gt;GOV -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>g2&#45;&gt;GOV</title>
-<path fill="none" stroke="#5a626b" d="M748.5,-42.02C748.5,-52.34 748.5,-65.07 748.5,-76.22"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="746.23,-76.43 748.5,-82.93 750.78,-76.43 746.23,-76.43"/>
+<path fill="none" stroke="#5a626b" d="M740.5,-42.02C740.5,-52.34 740.5,-65.07 740.5,-76.22"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="738.23,-76.43 740.5,-82.93 742.78,-76.43 738.23,-76.43"/>
 </g>
 <!-- g3 -->
-<g id="node15" class="node">
+<g id="node16" class="node">
 <title>g3</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M937,-42C937,-42 844,-42 844,-42 838,-42 832,-36 832,-30 832,-30 832,-12 832,-12 832,-6 838,0 844,0 844,0 937,0 937,0 943,0 949,-6 949,-12 949,-12 949,-30 949,-30 949,-36 943,-42 937,-42"/>
-<text text-anchor="start" x="851" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Protect rights,</text>
-<text text-anchor="start" x="842" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">labour &amp; creators</text>
-<text text-anchor="start" x="860" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">transição justa</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M927,-42C927,-42 834,-42 834,-42 828,-42 822,-36 822,-30 822,-30 822,-12 822,-12 822,-6 828,0 834,0 834,0 927,0 927,0 933,0 939,-6 939,-12 939,-12 939,-30 939,-30 939,-36 933,-42 927,-42"/>
+<text text-anchor="start" x="841" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">Protect rights,</text>
+<text text-anchor="start" x="832" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">labour &amp; creators</text>
+<text text-anchor="start" x="850" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">transição justa</text>
 </g>
 <!-- g3&#45;&gt;GOV -->
-<g id="edge14" class="edge">
+<g id="edge15" class="edge">
 <title>g3&#45;&gt;GOV</title>
-<path fill="none" stroke="#5a626b" d="M855.4,-42.02C835.43,-53.41 810.32,-67.74 789.45,-79.64"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="788.21,-77.73 783.69,-82.93 790.46,-81.68 788.21,-77.73"/>
+<path fill="none" stroke="#5a626b" d="M845.89,-42.02C826.21,-53.41 801.45,-67.74 780.88,-79.64"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="779.68,-77.7 775.19,-82.93 781.96,-81.64 779.68,-77.7"/>
 </g>
 <!-- m1 -->
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>m1</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1131.5,-42C1131.5,-42 975.5,-42 975.5,-42 969.5,-42 963.5,-36 963.5,-30 963.5,-30 963.5,-12 963.5,-12 963.5,-6 969.5,0 975.5,0 975.5,0 1131.5,0 1131.5,0 1137.5,0 1143.5,-6 1143.5,-12 1143.5,-12 1143.5,-30 1143.5,-30 1143.5,-36 1137.5,-42 1131.5,-42"/>
-<text text-anchor="start" x="991.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M1 &#160;Condition inbound</text>
-<text text-anchor="start" x="973.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">capital on sovereignty terms</text>
-<text text-anchor="start" x="990" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">REDATA · Pró&#45;Minerais · PL 2780</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1119.5,-42C1119.5,-42 963.5,-42 963.5,-42 957.5,-42 951.5,-36 951.5,-30 951.5,-30 951.5,-12 951.5,-12 951.5,-6 957.5,0 963.5,0 963.5,0 1119.5,0 1119.5,0 1125.5,0 1131.5,-6 1131.5,-12 1131.5,-12 1131.5,-30 1131.5,-30 1131.5,-36 1125.5,-42 1119.5,-42"/>
+<text text-anchor="start" x="979.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M1 &#160;Condition inbound</text>
+<text text-anchor="start" x="961.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">capital on sovereignty terms</text>
+<text text-anchor="start" x="978" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">REDATA · Pró&#45;Minerais · PL 2780</text>
 </g>
 <!-- m1&#45;&gt;LEV -->
-<g id="edge15" class="edge">
+<g id="edge16" class="edge">
 <title>m1&#45;&gt;LEV</title>
-<path fill="none" stroke="#5a626b" d="M1099.23,-42.02C1124.99,-53.3 1157.33,-67.46 1184.35,-79.29"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1183.52,-81.41 1190.39,-81.94 1185.35,-77.24 1183.52,-81.41"/>
+<path fill="none" stroke="#5a626b" d="M1107.99,-42.02C1146.24,-53.54 1194.45,-68.06 1234.23,-80.04"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="1233.66,-82.24 1240.54,-81.94 1234.98,-77.88 1233.66,-82.24"/>
 </g>
 <!-- m2 -->
-<g id="node17" class="node">
+<g id="node18" class="node">
 <title>m2</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1307.5,-42C1307.5,-42 1169.5,-42 1169.5,-42 1163.5,-42 1157.5,-36 1157.5,-30 1157.5,-30 1157.5,-12 1157.5,-12 1157.5,-6 1163.5,0 1169.5,0 1169.5,0 1307.5,0 1307.5,0 1313.5,0 1319.5,-6 1319.5,-12 1319.5,-12 1319.5,-30 1319.5,-30 1319.5,-36 1313.5,-42 1307.5,-42"/>
-<text text-anchor="start" x="1167.5" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M2 &#160;Lead a Global South /</text>
-<text text-anchor="start" x="1169" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">middle&#45;power AI coalition</text>
-<text text-anchor="start" x="1192" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Itamaraty · BRICS · G20</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1299,-42C1299,-42 1156,-42 1156,-42 1150,-42 1144,-36 1144,-30 1144,-30 1144,-12 1144,-12 1144,-6 1150,0 1156,0 1156,0 1299,0 1299,0 1305,0 1311,-6 1311,-12 1311,-12 1311,-30 1311,-30 1311,-36 1305,-42 1299,-42"/>
+<text text-anchor="start" x="1154" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M2 &#160;Lead a middle&#45;power /</text>
+<text text-anchor="start" x="1159.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">outside&#45;frontier coalition</text>
+<text text-anchor="start" x="1181" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Itamaraty · BRICS · G20</text>
 </g>
 <!-- m2&#45;&gt;LEV -->
-<g id="edge16" class="edge">
+<g id="edge17" class="edge">
 <title>m2&#45;&gt;LEV</title>
-<path fill="none" stroke="#5a626b" d="M1238.5,-42.02C1238.5,-52.03 1238.5,-64.31 1238.5,-75.21"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1236.23,-75.29 1238.5,-81.79 1240.78,-75.29 1236.23,-75.29"/>
+<path fill="none" stroke="#5a626b" d="M1248.02,-42.02C1258.85,-52.6 1272.28,-65.7 1283.91,-77.05"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="1282.53,-78.88 1288.77,-81.79 1285.71,-75.62 1282.53,-78.88"/>
 </g>
 <!-- m3 -->
-<g id="node18" class="node">
+<g id="node19" class="node">
 <title>m3</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1463,-42C1463,-42 1346,-42 1346,-42 1340,-42 1334,-36 1334,-30 1334,-30 1334,-12 1334,-12 1334,-6 1340,0 1346,0 1346,0 1463,0 1463,0 1469,0 1475,-6 1475,-12 1475,-12 1475,-30 1475,-30 1475,-36 1469,-42 1463,-42"/>
-<text text-anchor="start" x="1344" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M3 &#160;Build a TFFF&#45;style</text>
-<text text-anchor="start" x="1353.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">AI capacity facility</text>
-<text text-anchor="start" x="1352.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">TFFF model · Fundo Clima</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1452,-42C1452,-42 1335,-42 1335,-42 1329,-42 1323,-36 1323,-30 1323,-30 1323,-12 1323,-12 1323,-6 1329,0 1335,0 1335,0 1452,0 1452,0 1458,0 1464,-6 1464,-12 1464,-12 1464,-30 1464,-30 1464,-36 1458,-42 1452,-42"/>
+<text text-anchor="start" x="1333" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M3 &#160;Build a TFFF&#45;style</text>
+<text text-anchor="start" x="1342.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">AI capacity facility</text>
+<text text-anchor="start" x="1341.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">TFFF model · Fundo Clima</text>
 </g>
 <!-- m3&#45;&gt;LEV -->
-<g id="edge17" class="edge">
+<g id="edge18" class="edge">
 <title>m3&#45;&gt;LEV</title>
-<path fill="none" stroke="#5a626b" d="M1363.47,-42.02C1340.54,-53.21 1311.82,-67.22 1287.7,-78.99"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1286.51,-77.04 1281.67,-81.94 1288.51,-81.13 1286.51,-77.04"/>
+<path fill="none" stroke="#5a626b" d="M1372.98,-42.02C1362.15,-52.6 1348.72,-65.7 1337.09,-77.05"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="1335.29,-75.62 1332.23,-81.79 1338.47,-78.88 1335.29,-75.62"/>
 </g>
 <!-- m4 -->
-<g id="node19" class="node">
+<g id="node20" class="node">
 <title>m4</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1648,-42C1648,-42 1501,-42 1501,-42 1495,-42 1489,-36 1489,-30 1489,-30 1489,-12 1489,-12 1489,-6 1495,0 1501,0 1501,0 1648,0 1648,0 1654,0 1660,-6 1660,-12 1660,-12 1660,-30 1660,-30 1660,-36 1654,-42 1648,-42"/>
-<text text-anchor="start" x="1499" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M4 &#160;Wield market &amp; judicial</text>
-<text text-anchor="start" x="1518.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">power over Big Tech</text>
-<text text-anchor="start" x="1532" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Marco Civil/STF · TSE</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1635,-42C1635,-42 1488,-42 1488,-42 1482,-42 1476,-36 1476,-30 1476,-30 1476,-12 1476,-12 1476,-6 1482,0 1488,0 1488,0 1635,0 1635,0 1641,0 1647,-6 1647,-12 1647,-12 1647,-30 1647,-30 1647,-36 1641,-42 1635,-42"/>
+<text text-anchor="start" x="1486" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M4 &#160;Wield market &amp; judicial</text>
+<text text-anchor="start" x="1505.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">power over Big Tech</text>
+<text text-anchor="start" x="1519" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">Marco Civil/STF · TSE</text>
 </g>
 <!-- m4&#45;&gt;LEV -->
-<g id="edge18" class="edge">
+<g id="edge19" class="edge">
 <title>m4&#45;&gt;LEV</title>
-<path fill="none" stroke="#5a626b" d="M1488.87,-41.81C1439.57,-53.31 1376.49,-68.22 1320.5,-82 1320.2,-82.07 1319.89,-82.15 1319.59,-82.22"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1318.88,-80.06 1313.12,-83.83 1319.98,-84.47 1318.88,-80.06"/>
+<path fill="none" stroke="#5a626b" d="M1499.46,-42.02C1463.91,-53.49 1419.15,-67.94 1382.12,-79.89"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="1381.26,-77.77 1375.77,-81.94 1382.66,-82.1 1381.26,-77.77"/>
 </g>
 <!-- m5 -->
-<g id="node20" class="node">
+<g id="node21" class="node">
 <title>m5</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1827,-42C1827,-42 1686,-42 1686,-42 1680,-42 1674,-36 1674,-30 1674,-30 1674,-12 1674,-12 1674,-6 1680,0 1686,0 1686,0 1827,0 1827,0 1833,0 1839,-6 1839,-12 1839,-12 1839,-30 1839,-30 1839,-36 1833,-42 1827,-42"/>
-<text text-anchor="start" x="1684" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M5 &#160;Pursue unilateral tech</text>
-<text text-anchor="start" x="1688.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">self&#45;sufficiency (autarky)</text>
-<text text-anchor="start" x="1709.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">NIB Mission 6 · CEITEC†</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.1" d="M1812,-42C1812,-42 1671,-42 1671,-42 1665,-42 1659,-36 1659,-30 1659,-30 1659,-12 1659,-12 1659,-6 1665,0 1671,0 1671,0 1812,0 1812,0 1818,0 1824,-6 1824,-12 1824,-12 1824,-30 1824,-30 1824,-36 1818,-42 1812,-42"/>
+<text text-anchor="start" x="1669" y="-28.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">M5 &#160;Pursue unilateral tech</text>
+<text text-anchor="start" x="1673.5" y="-17.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#22272e">self&#45;sufficiency (autarky)</text>
+<text text-anchor="start" x="1694.5" y="-8.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#9c6b1e">NIB Mission 6 · CEITEC†</text>
 </g>
 <!-- m5&#45;&gt;LEV -->
-<g id="edge19" class="edge">
+<g id="edge20" class="edge">
 <title>m5&#45;&gt;LEV</title>
-<path fill="none" stroke="#5a626b" d="M1673.65,-40.92C1671.58,-41.3 1669.53,-41.66 1667.5,-42 1514.44,-67.94 1473.16,-53.79 1320.5,-82 1320.19,-82.06 1319.89,-82.11 1319.58,-82.17"/>
-<polygon fill="#5a626b" stroke="#5a626b" points="1318.98,-79.97 1313.04,-83.45 1319.86,-84.44 1318.98,-79.97"/>
+<path fill="none" stroke="#5a626b" d="M1658.61,-40.95C1656.9,-41.31 1655.19,-41.66 1653.5,-42 1564.34,-60.05 1461.56,-77.94 1391.93,-89.64"/>
+<polygon fill="#5a626b" stroke="#5a626b" points="1391.33,-87.43 1385.3,-90.75 1392.08,-91.92 1391.33,-87.43"/>
 </g>
 </g>
 </svg>
-</div>
-  <figcaption><b>Figure 1.</b> Means&ndash;ends diagram. Arrows read upward, from means to the ends they serve. The focal objective &mdash; <b>build international AI leverage and coalitions</b> (green) &mdash; is selected over sovereign-capacity and harm-governance branches on grounds of comparative advantage and feasibility. The ochre line under each node names the Brazilian plan or instrument that already houses it. Its five children M1&ndash;M5 are the policy options scored in Section&nbsp;3.</figcaption>
+</label>
+  <figcaption><b>Figure 1.</b> Means&ndash;ends diagram, rooted in the national project&rsquo;s six macro-objectives. Arrows read upward, from means to the ends they serve. Bold green marks the focal objective (technological, digital and data sovereignty) and the focal means (building international AI leverage and coalitions). Blue marks the macro-objectives the strategy advances; green fill marks the two it must not set back, ecological transformation and social inclusion, which enter the scoring as criterion C6. Only the AI-sovereignty objective is decomposed here; the other five are the national project&rsquo;s separate branches. The ochre line under each node names the Brazilian plan or instrument that houses it. M1&ndash;M5 are the policy options scored in Section&nbsp;3.</figcaption>
 </figure>
 
 <h3><span class="num">1.2</span>Focal means, side-effects and the problem statement</h3>
@@ -487,7 +512,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </thead>
 <tbody>
 <tr><th>M1</th><td>Condition inbound capital on sovereignty terms</td><td>Trade market access and incentives (REDATA, mineral deals) for local-compute reserves, data residency, and technology transfer.</td><td class="notecol">Deters some investment at the margin; irritates investors and their home states.</td><td class="anchorcell">REDATA/PNDC · Pró-Minerais Estratégicos · PL 2780/2024 · BNDES</td></tr>
-<tr><th>M2</th><td>Lead a Global South / middle-power AI coalition</td><td>Pool bargaining power so access cannot be revoked one capital at a time.</td><td class="notecol">A visible bloc invites great-power pressure and bilateral defection.</td><td class="anchorcell">Itamaraty · BRICS/G20 · active non-alignment</td></tr>
+<tr><th>M2</th><td>Lead a middle-power / outside-frontier coalition</td><td>Pool bargaining power so access cannot be revoked one capital at a time.</td><td class="notecol">A visible bloc invites great-power pressure and bilateral defection.</td><td class="anchorcell">Itamaraty · BRICS/G20 · active non-alignment</td></tr>
 <tr><th>M3</th><td>Build a TFFF-style AI capacity facility</td><td>Institutionalise the coalition through blended finance on the model Brazil just built for tropical forests.</td><td class="notecol">Brazil must seed it; fiscal exposure precedes returns.</td><td class="anchorcell">TFFF model · Fundo Clima · World Bank trustee</td></tr>
 <tr><th>M4</th><td>Wield market and judicial power over Big Tech</td><td>Convert regulatory and court authority over platforms into negotiating leverage.</td><td class="notecol">Directly provokes retaliation and deepens domestic governance fragmentation.</td><td class="anchorcell">Marco Civil/STF · TSE · PL 2338/2023</td></tr>
 <tr><th>M5</th><td>Pursue unilateral tech self-sufficiency (autarky)</td><td>Build a national stack so leverage comes from needing no one.</td><td class="notecol">Costly, slow, infeasible without chips; isolates Brazil from partners.</td><td class="anchorcell">NIB Mission 6 · CEITEC (defunct)</td></tr>
@@ -503,7 +528,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <p>The problem statement names one objective to maximise and four conditions to respect. Adding coalition strength, which the statement folds into leverage but which the coalition logic of the case makes worth isolating, yields six criteria (Figure&nbsp;2). The sixth, C6, carries the fourth guard: it scores how far each option keeps faith with Brazil&rsquo;s own climate, territorial-rights and just-transition commitments, and is marked in green throughout as the bound the national project imposes. Scores express each option&rsquo;s contribution toward the <em class="term">desired</em> direction of a criterion, so a plus is always favourable &mdash; including for the criteria to be minimised, retaliation exposure (C3) and dependency (C4).</p>
 
 <figure class="wide">
-  <div class="figbox"><svg
+  <input class="zoomcb" id="zf2" type="checkbox"><label class="figbox" for="zf2"><svg width="921.50" height="206.00"
  viewBox="0.00 0.00 921.50 206.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
 <title>O</title>
@@ -668,7 +693,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </g>
 </g>
 </svg>
-</div>
+</label>
   <figcaption><b>Figure 2.</b> Objectives tree. The root objective decomposes into six criteria (C1&ndash;C6), each with an indicator shown in the boxes below. C6 (green) is the socio-environmental and sovereignty bound. Dashed links denote operationalisation, not causation.</figcaption>
 </figure>
 
@@ -696,7 +721,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </div>
 
 <figure class="wide">
-  <div class="figbox"><svg
+  <input class="zoomcb" id="zf3" type="checkbox"><label class="figbox" for="zf3"><svg width="1189.76" height="762.60"
  viewBox="0.00 0.00 1189.76 762.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 758.6)">
 <title>S</title>
@@ -767,9 +792,9 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2 -->
 <g id="node2" class="node">
 <title>m2</title>
-<polygon fill="white" stroke="#3a414a" stroke-width="1.2" points="138.66,-150.8 12.66,-150.8 12.66,-114.8 138.66,-114.8 138.66,-150.8"/>
-<text text-anchor="middle" x="75.66" y="-135.2" font-family="Helvetica,sans-Serif" font-size="9.50" fill="#22272e">M2 Lead Global South /</text>
-<text text-anchor="middle" x="75.66" y="-125.2" font-family="Helvetica,sans-Serif" font-size="9.50" fill="#22272e">middle&#45;power coalition</text>
+<polygon fill="white" stroke="#3a414a" stroke-width="1.2" points="130.16,-150.8 21.16,-150.8 21.16,-114.8 130.16,-114.8 130.16,-150.8"/>
+<text text-anchor="middle" x="75.66" y="-135.2" font-family="Helvetica,sans-Serif" font-size="9.50" fill="#22272e">M2 Lead a coalition</text>
+<text text-anchor="middle" x="75.66" y="-125.2" font-family="Helvetica,sans-Serif" font-size="9.50" fill="#22272e">of middle powers</text>
 </g>
 <!-- MC -->
 <g id="node18" class="node">
@@ -781,8 +806,8 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2&#45;&gt;MC -->
 <g id="edge6" class="edge">
 <title>m2&#45;&gt;MC</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M138.92,-144.3C168.49,-149.77 203.39,-156.21 231.35,-161.38"/>
-<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="231.29,-163.51 237.57,-162.53 232.05,-159.38 231.29,-163.51"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M130.43,-142.73C161.67,-148.51 200.8,-155.74 231.52,-161.41"/>
+<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="231.27,-163.5 237.55,-162.53 232.03,-159.37 231.27,-163.5"/>
 <text text-anchor="middle" x="182.32" y="-157.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
 <!-- CO -->
@@ -795,7 +820,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2&#45;&gt;CO -->
 <g id="edge5" class="edge">
 <title>m2&#45;&gt;CO</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M138.91,-131.7C162.25,-131.33 189,-130.98 213.32,-130.8 275.54,-130.34 291.34,-125.42 353.33,-130.8 418.83,-136.49 493.7,-151.17 539.39,-161.08"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M130.2,-131.83C155.42,-131.43 185.92,-131 213.32,-130.8 275.54,-130.34 291.34,-125.42 353.33,-130.8 418.83,-136.49 493.7,-151.17 539.39,-161.08"/>
 <polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="539.06,-163.15 545.37,-162.38 539.95,-159.05 539.06,-163.15"/>
 <text text-anchor="middle" x="283.32" y="-134.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
@@ -1179,15 +1204,15 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </g>
 </g>
 </svg>
-</div>
+</label>
   <figcaption><b>Figure 3.</b> System diagram. Signed arrows show the direction of influence; a plus means the factors move together, a minus that they move apart. The highlighted balancing loop between <b>coalition cohesion</b> and <b>great-power coercion</b> is the <b>accommodation trap</b> (see text). The two green nodes &mdash; <b>mining &amp; datacentre footprint</b> and <b>socio-environmental licence</b> &mdash; and criterion C6 trace the strategy&rsquo;s socio-environmental and sovereignty consequences.</figcaption>
 </figure>
 
-<p>Two structures in the diagram do most of the analytical work. The first is a balancing feedback loop, marked in red, which this paper names the <b>accommodation trap</b>. A more cohesive coalition raises Brazil&rsquo;s leverage, which makes the bloc more threatening, which raises great-power coercion, which fractures cohesion as members are picked off bilaterally. It is the dynamic Mark Carney named at Davos in 2026, when he warned that middle powers who bargain alone with a hegemon end up competing to offer the most accommodating terms &mdash; that, in his phrase, &ldquo;if we&rsquo;re not at the table, we&rsquo;re on the menu.&rdquo;<sup class="ref"><a href="#r18">18</a></sup> The loop is balancing, not reinforcing, which means coalition gains decay unless something offsets the defection pressure. Institutionalisation offsets it: a facility with rules and disbursements, not a communiqué. That is the structural argument for M3.</p>
+<p>Three structures in the diagram do most of the analytical work. The first is a balancing feedback loop, marked in red, which this paper names the <b>accommodation trap</b>. A more cohesive coalition raises Brazil&rsquo;s leverage, which makes the bloc more threatening, which raises great-power coercion, which fractures cohesion as members are picked off bilaterally. It is the dynamic Mark Carney named at Davos in 2026, when he warned that middle powers who bargain alone with a hegemon end up competing to offer the most accommodating terms &mdash; that, in his phrase, &ldquo;if we&rsquo;re not at the table, we&rsquo;re on the menu.&rdquo;<sup class="ref"><a href="#r18">18</a></sup> The loop is balancing, not reinforcing, which means coalition gains decay unless something offsets the defection pressure. Institutionalisation offsets it: a facility with rules and disbursements, not a communiqué. That is the structural argument for M3.</p>
 
 <p>The second structure is the <b>sovereignty&ndash;dependency paradox</b>. Inbound capital builds sovereign compute, which reduces dependency; the same inbound capital, if it arrives as foreign-owned hyperscale infrastructure, deepens reliance on foreign models and operators, which increases it. Whether the conditions bite decides which effect dominates. M1 is the edge that bends this paradox toward sovereignty; without it, the REDATA incentive regime risks subsidising the very dependency it is meant to cure.<sup class="ref"><a href="#r7">7</a>,<a href="#r8">8</a></sup></p>
 
-<p>The third structure is the <b>extraction&ndash;licence chain</b>, and it is the one this revision adds. Mineral bargaining power and inbound datacentre capital both enlarge a socio-environmental footprint &mdash; lithium and rare-earth frontiers on Indigenous and quilombola land, datacentres drawing scarce water and clean power &mdash; which erodes the socio-environmental licence that C6 tracks.<sup class="ref"><a href="#r31">31</a>,<a href="#r32">32</a></sup> M1 and M3 are the levers that protect that licence: renewable-energy and water contrapartidas, free, prior and informed consultation under ILO&nbsp;169, the TFFF&rsquo;s Indigenous safeguards. An unconditioned extraction push has none of them. The chain is why the same minerals that raise C1 can lower C6, and why the strategy has to be conditioned rather than merely pursued.</p>
+<p>The third structure is the <b>extraction&ndash;licence chain</b>. Mineral bargaining power and inbound datacentre capital both enlarge a socio-environmental footprint: lithium and rare-earth frontiers on Indigenous and quilombola land, datacentres drawing scarce water and clean power. That footprint erodes the socio-environmental licence C6 tracks.<sup class="ref"><a href="#r31">31</a>,<a href="#r32">32</a></sup> M1 and M3 are the levers that protect that licence: renewable-energy and water contrapartidas, free, prior and informed consultation under ILO&nbsp;169, the TFFF&rsquo;s Indigenous safeguards. An unconditioned extraction push has none of them. The chain is why the same minerals that raise C1 can lower C6, and why the strategy has to be conditioned rather than merely pursued.</p>
 </section>
 
 <section id="s3">
@@ -1196,7 +1221,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <h3><span class="num">3.1</span>Means&ndash;criteria scorecard and recommended policy</h3>
 <p>Table&nbsp;II scores each means against the six criteria. The pattern is clear before any weighting. M1, M2, and M3 are complementary: M1 generates leverage from assets and bends the dependency paradox, M2 builds the coalition, and M3 institutionalises it against the accommodation trap. M4 is powerful on leverage but is the only option that scores doubly adverse on retaliation. The United States&rsquo; July&nbsp;2025 tariff action named the 2025 platform-liability ruling and the PIX dispute explicitly.<sup class="ref"><a href="#r19">19</a></sup> M4 also worsens governance coherence by deepening reliance on the judiciary. M5 is dominated: it sacrifices the coalition for an independence Brazil cannot manufacture without a chip industry, and it carries the heaviest extraction footprint, which is why it also scores adverse on C6.</p>
 
-<p>C6 deserves a word, because it is where this revision changes the reading. The recommended means score positive on it &mdash; but only because they are the <em class="term">conditioned</em> versions: capital traded for safeguards (M1), a coalition that travels with Global South norms (M2), a facility built on the TFFF&rsquo;s Indigenous-protection template (M3). The conflict the criterion names does not disappear; it is held off by the conditions. Strip them &mdash; pursue the same minerals and datacentres without the renewable-energy, water and consultation contrapartidas &mdash; and M1 collapses to strongly adverse on C6. The recommendation, then, is not &ldquo;leverage&rdquo; in the abstract but conditioned leverage, and Section&nbsp;4 sets out which conditions.</p>
+<p>C6 changes the reading. The recommended means score positive on it, but only because they are the <em class="term">conditioned</em> versions: capital traded for safeguards (M1), a coalition that travels with shared safeguard norms (M2), a facility built on the TFFF&rsquo;s Indigenous-protection template (M3). The conflict the criterion names does not disappear; the conditions hold it off. Strip the conditions, pursue the same minerals and datacentres without the renewable-energy, water and consultation contrapartidas, and M1 collapses to strongly adverse on C6. The recommendation, then, is not &ldquo;leverage&rdquo; in the abstract but conditioned leverage, and Section&nbsp;4 sets out which conditions.</p>
 
 <div class="tablewrap">
 <table class="matrix">
@@ -1207,7 +1232,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </thead>
 <tbody>
 <tr><th>M1</th><td>Condition inbound capital</td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span><span class="notecol" style="font-size:11px">&Dagger;</span></td></tr>
-<tr><th>M2</th><td>Lead a Global South coalition</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td></tr>
+<tr><th>M2</th><td>Lead a middle-power coalition</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span></td></tr>
 <tr><th>M3</th><td>Build a TFFF-style facility</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s2p">++</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score s2p">++</span></td></tr>
 <tr><th>M4</th><td>Wield power over Big Tech</td><td class="c"><span class="score sp">+</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s2m">&minus;&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score sp">+</span></td></tr>
 <tr><th>M5</th><td>Pursue autarky</td><td class="c"><span class="score sm">&minus;</span></td><td class="c"><span class="score s2m">&minus;&minus;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sp">+</span><span class="notecol" style="font-size:11px">&dagger;</span></td><td class="c"><span class="score s0">0</span></td><td class="c"><span class="score sm">&minus;</span></td></tr>
@@ -1260,7 +1285,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 
 <section id="s4">
 <h2><span class="num">4</span><span>Conflicts and bounds</span></h2>
-<p>The strategy does not run on empty ground. It meets Brazil&rsquo;s other national commitments at six points, and at four of them it cuts against the project unless it is bounded (Table&nbsp;V). The conflicts are not hypothetical. Each is already a live dispute with a paper trail &mdash; Ministério Público investigations, ILO&nbsp;169 complaints, state-assembly inquiries &mdash; and each has a place in the plans where Brazil has already told itself where the line is.</p>
+<p>The strategy meets Brazil&rsquo;s other commitments at six points, and at four it cuts against the project unless bounded (Table&nbsp;V). None of the conflicts is hypothetical. Each is a live dispute with a paper trail: Ministério Público investigations, ILO&nbsp;169 complaints, state-assembly inquiries. Each also has a place in the plans where Brazil set its own line.</p>
 
 <div class="tablewrap">
 <table>
@@ -1273,13 +1298,13 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <tr><th>Datacentres vs. grid &amp; water</th><td>Sovereign compute (C1, C4) vs. the clean grid, climate band and water security (C6).</td><td class="notecol">The Scala &ldquo;AI City&rdquo; in flood-hit Eldorado do Sul could approach Rio de Janeiro state&rsquo;s electricity draw and a third of the town&rsquo;s water; the TikTok/Casa dos Ventos site in Ceará sits over the Dunas aquifer without prior consultation.<sup class="ref"><a href="#r32">32</a></sup></td><td class="anchorcell">REDATA renewable-energy and water contrapartidas; mandatory EIA/RIMA; clean-energy additionality.</td></tr>
 <tr><th>Hyperscalers vs. sovereignty</th><td>Inbound capital (C1) vs. genuine digital sovereignty (C4, C6).</td><td class="notecol">ARTICLE&nbsp;19 warns REDATA risks &ldquo;data colonialism&rdquo;: Brazil supplies land, water and power while control stays with foreign clouds (US firms ~70% of the market); the 10% domestic-capacity and 2% R&amp;D conditions are thin.<sup class="ref"><a href="#r32">32</a>,<a href="#r35">35</a></sup></td><td class="anchorcell">Strengthened REDATA conditions: technology transfer, local R&amp;D, Portuguese-language models, Nuvem Soberana, interoperability.</td></tr>
 <tr><th>Growth vs. ecological transition</th><td>Industrial competitiveness vs. decarbonization.</td><td class="notecol">Novo PAC routes R$335&nbsp;bn to oil &amp; gas, including Foz do Amazonas exploration, against the PTE/Plano Clima logic &mdash; a contradiction inside the governing coalition.<sup class="ref"><a href="#r27">27</a></sup></td><td class="anchorcell">Plano Clima emissions band; Plano de Transforma&ccedil;&atilde;o Ecol&oacute;gica.</td></tr>
-<tr><th>Leverage vs. social priority</th><td>Public capital for compute/minerals vs. the social budget.</td><td class="notecol">REDATA&rsquo;s ~R$5.2&nbsp;bn tax expenditure and BNDES/FNDCT credit compete with the project&rsquo;s declared first priority &mdash; hunger and inequality &mdash; while datacentre employment is thin.<sup class="ref"><a href="#r29">29</a></sup></td><td class="anchorcell">PPA Eixo I; fiscal-social balance.</td></tr>
+<tr><th>Leverage vs. social priority</th><td>Public capital for compute/minerals vs. the social budget.</td><td class="notecol">REDATA&rsquo;s ~R$5.2&nbsp;bn tax expenditure and BNDES/FNDCT credit compete with the project&rsquo;s declared first priority, hunger and inequality, while datacentre employment is thin.<sup class="ref"><a href="#r29">29</a></sup></td><td class="anchorcell">PPA Eixo I; fiscal-social balance.</td></tr>
 <tr><th>Automation vs. jobs</th><td>AI adoption vs. employment and inequality.</td><td class="notecol">An ILO-based study estimates ~31.3&nbsp;million Brazilian jobs exposed to generative AI, with total exposure rising from 26.8% (2012) to 30.5% (2025).<sup class="ref"><a href="#r34">34</a></sup></td><td class="anchorcell">Transição justa (Plano Clima cross-cutting axis); reskilling and social protection; PBIA&rsquo;s human-centred mandate.</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>Read down the last column and the bounds are already written. Brazil has set itself an emissions band, signed ILO&nbsp;169, embedded a just transition in the Plano Clima, and attached contrapartidas to REDATA. The strategy does not need new safeguards invented for it; it needs the existing ones treated as binding rather than aspirational. Stated plainly, six commitments bound the means:</p>
+<p>Read down the last column and the bounds are already written. Brazil has set itself an emissions band, signed ILO&nbsp;169, embedded a just transition in the Plano Clima, and attached contrapartidas to REDATA. The strategy does not need new safeguards invented for it; it needs the existing ones treated as binding rather than aspirational. Six commitments bound the means:</p>
 
 <div class="callout">
 <b>The bounds.</b> (1) The <b>Plano Clima emissions band</b> &mdash; compute and mining expansion must fit sectoral carbon budgets, and new clean generation for datacentres must be additive, not diverted. (2) <b>Indigenous and quilombola protection</b> &mdash; ILO&nbsp;169 consultation, with demarcation status never used to bypass it. (3) <b>Water security</b> &mdash; enforce REDATA water standards and require EIA/RIMA for large datacentres and mines in stressed basins. (4) <b>Just transition</b> &mdash; reskilling, social protection, and a say for workers over technology. (5) <b>Genuine sovereignty contrapartidas</b> &mdash; domestic capacity, R&amp;D and interoperability, not nominal data residency. (6) <b>The green-industrial logic</b> &mdash; channel mineral and compute value into domestic processing and the bioeconomy, not raw export.
@@ -1293,6 +1318,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <p>The client is a coalition, not a principal. The analysis so far has treated &ldquo;Brazil&rdquo; as if it chooses; Section&nbsp;5 drops that fiction and looks at the actors whose alignment the strategy requires &mdash; including the environmental authorities and affected communities that the conflicts of Section&nbsp;4 put squarely in the room.</p>
 
 <h3><span class="num">5.1</span>Interests, objectives and possible actions</h3>
+<p>Table&nbsp;VI lists the principal actors, their core interests, the resources they bring, and the actions open to each; the lower block holds the external actors.</p>
 <div class="tablewrap">
 <table>
 <caption><b>Table VI.</b> Principal actors, their core interest, the resources they bring, and the actions available to them. External actors in the lower block.</caption>
@@ -1317,7 +1343,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </div>
 
 <h3><span class="num">5.2</span>Formal institutional context</h3>
-<p>The formal rules constrain who may do what, and several of them are unsettled in ways that bear directly on the strategy (Table&nbsp;VII). Two are worth stating in the Crawford&ndash;Ostrom grammar, because they are the rules most likely to break.</p>
+<p>The formal rules constrain who may do what, and several of them are unsettled in ways that bear directly on the strategy (Table&nbsp;VII). Two are worth stating in the Crawford&ndash;Ostrom grammar,<sup class="ref"><a href="#r38">38</a></sup> because they are the rules most likely to break.</p>
 
 <div class="tablewrap">
 <table>
@@ -1342,10 +1368,10 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </div>
 
 <h3><span class="num">5.3</span>Resource dependency</h3>
-<p>Figure&nbsp;4 places the client at the centre of the flows it depends on. The reading is uncomfortable. The client&rsquo;s hardest dependencies (compute, chips, frontier models) run to actors outside its authority, and the same actors hold the coercive instruments (tariffs, export controls) drawn in red. What the client can offer in return is real but upstream: minerals, clean energy, market access. The strategy tries to improve the terms of trade along these arrows, and to add the bottom channel, Itamaraty to Global South partners, as a counterweight to the great-power channel on the left.</p>
+<p>Figure&nbsp;4 places the client at the centre of the flows it depends on. The client&rsquo;s hardest dependencies (compute, chips, frontier models) run to actors outside its authority, and the same actors hold the coercive instruments (tariffs, export controls) drawn in red. What the client can offer in return is real but upstream: minerals, clean energy, market access. The strategy tries to improve the terms of trade along these arrows, and to add the bottom channel, Itamaraty to middle-power partners, as a counterweight to the great-power channel on the left.</p>
 
 <figure class="wide">
-  <div class="figbox"><svg
+  <input class="zoomcb" id="zf4" type="checkbox"><label class="figbox" for="zf4"><svg width="869.70" height="706.40"
  viewBox="0.00 0.00 869.70 706.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 702.4)">
 <title>R</title>
@@ -1511,8 +1537,8 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- GS -->
 <g id="node9" class="node">
 <title>GS</title>
-<path fill="white" stroke="#3a414a" stroke-width="1.3" d="M439.7,-36C439.7,-36 380.7,-36 380.7,-36 374.7,-36 368.7,-30 368.7,-24 368.7,-24 368.7,-12 368.7,-12 368.7,-6 374.7,0 380.7,0 380.7,0 439.7,0 439.7,0 445.7,0 451.7,-6 451.7,-12 451.7,-12 451.7,-24 451.7,-24 451.7,-30 445.7,-36 439.7,-36"/>
-<text text-anchor="middle" x="410.2" y="-21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#22272e">Global South</text>
+<path fill="white" stroke="#3a414a" stroke-width="1.3" d="M441.7,-36C441.7,-36 378.7,-36 378.7,-36 372.7,-36 366.7,-30 366.7,-24 366.7,-24 366.7,-12 366.7,-12 366.7,-6 372.7,0 378.7,0 378.7,0 441.7,0 441.7,0 447.7,0 453.7,-6 453.7,-12 453.7,-12 453.7,-24 453.7,-24 453.7,-30 447.7,-36 441.7,-36"/>
+<text text-anchor="middle" x="410.2" y="-21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#22272e">Middle&#45;power</text>
 <text text-anchor="middle" x="410.2" y="-10" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#22272e">partners</text>
 </g>
 <!-- ITA&#45;&#45;GS -->
@@ -1547,15 +1573,15 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </g>
 </g>
 </svg>
-</div>
+</label>
   <figcaption><b>Figure 4.</b> Resource-dependency network. Arrows point from the provider of a resource toward the actor that depends on it; the label names the resource. The client (green) is a dependent hub. External actors are dashed; the red arrow marks coercive leverage.</figcaption>
 </figure>
 
 <h3><span class="num">5.4</span>Power&ndash;interest matrix</h3>
-<p>Figure&nbsp;5 sorts the actors by power and interest. The key-players quadrant is crowded, and that crowding is the finding. AI governance in Brazil has too many high-power, high-interest actors and no settled hierarchy among them. That is the coordination problem the strategy must solve internally before it can project anything outward. Three placements carry most of the implication. Congress sits as a powerful but disengaged context-setter &mdash; it holds the veto over the AI law yet has let it stall, which is what leaves the judiciary filling the vacuum. The ANPD, the natural regulator, sits among the subjects, high in interest and low in present power, waiting on a statute. And the Global South partners sit there too: individually weak, collectively the entire premise of M2 and M3. Moving those partners from subjects toward players is, in one image, the external task of the strategy; empowering the ANPD is the internal one. The conflicts of Section&nbsp;4 add two more. The environmental bloc (MMA, Ibama) holds real licensing power and sits among the context-setters the strategy must keep satisfied. Indigenous peoples and affected communities sit low in formal power but high in interest; through ILO&nbsp;169 and the courts they can halt a project outright, which makes moving them from contestation toward consent a precondition of the strategy, not a courtesy.</p>
+<p>Figure&nbsp;5 sorts the actors by power and interest. The key-players quadrant is crowded, and that crowding is the finding. AI governance in Brazil has too many high-power, high-interest actors and no settled hierarchy among them. That is the coordination problem the strategy must solve internally before it can project anything outward. Three placements carry most of the implication. Congress sits as a powerful but disengaged context-setter &mdash; it holds the veto over the AI law yet has let it stall, which is what leaves the judiciary filling the vacuum. The ANPD, the natural regulator, sits among the subjects, high in interest and low in present power, waiting on a statute. And the middle-power partners sit there too: individually weak, collectively the entire premise of M2 and M3. Moving those partners from subjects toward players is, in one image, the external task of the strategy; empowering the ANPD is the internal one. The conflicts of Section&nbsp;4 add two more. The environmental bloc (MMA, Ibama) holds real licensing power and sits among the context-setters the strategy must keep satisfied. Indigenous peoples and affected communities sit low in formal power but high in interest; through ILO&nbsp;169 and the courts they can halt a project outright, which makes moving them from contestation toward consent a precondition of the strategy, not a courtesy.</p>
 
 <figure class="wide">
-  <div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Helvetica,Arial">
+  <input class="zoomcb" id="zf5" type="checkbox"><label class="figbox" for="zf5"><svg width="900" height="640" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Helvetica,Arial">
 <rect width="900" height="640" fill="white"/>
 <line x1="485.0" y1="58" x2="485.0" y2="572" stroke="#c4c9cf" stroke-width="1" stroke-dasharray="4 4"/>
 <line x1="128" y1="315.0" x2="842" y2="315.0" stroke="#c4c9cf" stroke-width="1" stroke-dasharray="4 4"/>
@@ -1577,21 +1603,21 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <rect x="613" y="291" width="48" height="28" rx="7" fill="white" stroke="#3a414a" stroke-width="1.3" /><text x="637" y="307" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">MCTI</text>
 <rect x="379" y="125" width="75" height="28" rx="7" fill="white" stroke="#3a414a" stroke-width="1.3" /><text x="416" y="141" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Congress</text>
 <rect x="751" y="379" width="48" height="28" rx="7" fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.3" /><text x="775" y="395" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">ANPD</text>
-<rect x="503" y="416" width="101" height="42" rx="7" fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.3" /><text x="554" y="432" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Global South</text><text x="554" y="446" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">partners</text>
+<rect x="503" y="416" width="101" height="42" rx="7" fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.3" /><text x="554" y="432" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Middle-power</text><text x="554" y="446" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">partners</text>
 <rect x="693" y="441" width="108" height="42" rx="7" fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.3" /><text x="747" y="457" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Civil society</text><text x="747" y="471" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">&amp; creators</text>
 <rect x="477" y="235" width="141" height="42" rx="7" fill="white" stroke="#3a414a" stroke-width="1.3" /><text x="547" y="251" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Environmental bloc</text><text x="547" y="265" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">(MMA · Ibama)</text>
 <rect x="545" y="480" width="101" height="42" rx="7" fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.3" /><text x="595" y="496" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">Indigenous &amp;</text><text x="595" y="510" font-family="Helvetica,Arial" font-size="11.5" font-weight="normal" fill="#22272e" text-anchor="middle">communities</text>
-</svg></div>
-  <figcaption><b>Figure 5.</b> Power&ndash;interest matrix. The client and the great powers sit among the key players; Congress and the environmental bloc (MMA, Ibama) are high-power context-setters; the ANPD, the Global South partners, civil society, and Indigenous and affected communities are high-interest subjects whose power the strategy must raise or reckon with.</figcaption>
+</svg></label>
+  <figcaption><b>Figure 5.</b> Power&ndash;interest matrix. The client and the great powers sit among the key players; Congress and the environmental bloc (MMA, Ibama) are high-power context-setters; the ANPD, the middle-power partners, civil society, and Indigenous and affected communities are high-interest subjects whose power the strategy must raise or reckon with.</figcaption>
 </figure>
 </section>
 
 <section id="s6">
 <h2><span class="num">6</span><span>Multi-actor system diagram</span></h2>
-<p>The final diagram (Figure&nbsp;6) returns to the causal map of Section&nbsp;2 and colours each recommended means by the actor that must own it. The picture is a division of labour. The economic bloc owns conditionality (M1); Itamaraty owns the coalition and the facility (M2, M3); the judiciary&rsquo;s leverage over Big Tech (M4) is available but kept to the side. The diagram also adds what the partners bring rather than what Brazil does to them: a partner-owned means, pooling a Global South compute and data commons (M6), and a partner criterion, the capacity gains those partners would need to see to stay in the coalition (C7). C7 is the answer to the accommodation trap. Partners defect when the bloc costs them more than it returns; a facility that visibly raises their capacity is what makes staying worth more than the bilateral deal a great power will offer them.</p>
+<p>The final diagram (Figure&nbsp;6) returns to the causal map of Section&nbsp;2 and colours each recommended means by the actor that must own it. The picture is a division of labour. The economic bloc owns conditionality (M1); Itamaraty owns the coalition and the facility (M2, M3); the judiciary&rsquo;s leverage over Big Tech (M4) is available but kept to the side. The diagram also adds what the partners bring rather than what Brazil does to them: a partner-owned means, pooling a shared compute and data commons among outside-frontier peers (M6), and a partner criterion, the capacity gains those partners would need to see to stay in the coalition (C7). C7 is the answer to the accommodation trap. Partners defect when the bloc costs them more than it returns; a facility that visibly raises their capacity, and a commons they learn and build from together, is what makes staying worth more than the bilateral deal a great power will offer them.</p>
 
 <figure class="wide">
-  <div class="figbox"><svg
+  <input class="zoomcb" id="zf6" type="checkbox"><label class="figbox" for="zf6"><svg width="1160.95" height="719.80"
  viewBox="0.00 0.00 1160.95 719.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 715.8)">
 <title>S6</title>
@@ -1662,9 +1688,9 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2 -->
 <g id="node2" class="node">
 <title>m2</title>
-<polygon fill="#d4e9ea" stroke="#1f6b73" stroke-width="1.7" points="153,-179.8 7,-179.8 7,-143.8 153,-143.8 153,-179.8"/>
-<text text-anchor="middle" x="80" y="-164.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#1f6b73">M2 Lead middle&#45;power /</text>
-<text text-anchor="middle" x="80" y="-154.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#1f6b73">Global South coalition</text>
+<polygon fill="#d4e9ea" stroke="#1f6b73" stroke-width="1.7" points="141,-179.8 19,-179.8 19,-143.8 141,-143.8 141,-179.8"/>
+<text text-anchor="middle" x="80" y="-164.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#1f6b73">M2 Lead a coalition</text>
+<text text-anchor="middle" x="80" y="-154.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#1f6b73">of middle powers</text>
 </g>
 <!-- MC -->
 <g id="node19" class="node">
@@ -1676,8 +1702,8 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2&#45;&gt;MC -->
 <g id="edge6" class="edge">
 <title>m2&#45;&gt;MC</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M153.12,-152.43C181.58,-148.74 213.55,-144.58 239.32,-141.24"/>
-<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="239.85,-143.11 245.06,-140.49 239.36,-139.29 239.85,-143.11"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M141.13,-153.99C172.27,-149.94 209.83,-145.07 239.29,-141.24"/>
+<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="239.86,-143.11 245.07,-140.49 239.37,-139.29 239.86,-143.11"/>
 <text text-anchor="middle" x="191" y="-151.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
 <!-- CO -->
@@ -1690,8 +1716,8 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m2&#45;&gt;CO -->
 <g id="edge5" class="edge">
 <title>m2&#45;&gt;CO</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M153.21,-169.94C256.37,-181.58 442.67,-202.6 526.13,-212.01"/>
-<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="526.28,-213.97 531.96,-212.67 526.71,-210.14 526.28,-213.97"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M141.27,-168.6C241.5,-179.9 439.94,-202.29 526.52,-212.06"/>
+<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="526.38,-213.98 532.06,-212.68 526.81,-210.15 526.38,-213.98"/>
 <text text-anchor="middle" x="289.88" y="-197.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
 <!-- m3 -->
@@ -1788,14 +1814,14 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m6 -->
 <g id="node5" class="node">
 <title>m6</title>
-<polygon fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.7" points="159,-485.8 1,-485.8 1,-449.8 159,-449.8 159,-485.8"/>
-<text text-anchor="middle" x="80" y="-470.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">M6 Pool a Global South</text>
-<text text-anchor="middle" x="80" y="-460.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">compute &amp; data commons</text>
+<polygon fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.7" points="160,-485.8 0,-485.8 0,-449.8 160,-449.8 160,-485.8"/>
+<text text-anchor="middle" x="80" y="-470.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">M6 Pool a shared compute</text>
+<text text-anchor="middle" x="80" y="-460.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">&amp; data commons</text>
 </g>
 <!-- m6&#45;&gt;SC -->
 <g id="edge15" class="edge">
 <title>m6&#45;&gt;SC</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M159.23,-479.99C168.25,-481.31 177.32,-482.61 186,-483.8 432.47,-517.52 729.57,-544.4 840.94,-554"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M160.08,-480.11C168.82,-481.4 177.6,-482.65 186,-483.8 432.47,-517.52 729.57,-544.4 840.94,-554"/>
 <polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="840.78,-555.92 846.42,-554.47 841.11,-552.08 840.78,-555.92"/>
 <text text-anchor="middle" x="430.43" y="-522.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
@@ -1809,7 +1835,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- m6&#45;&gt;RG -->
 <g id="edge14" class="edge">
 <title>m6&#45;&gt;RG</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M159.04,-468.22C214.93,-467.13 291.68,-462.77 357.76,-448.8 370.45,-446.12 383.93,-441.68 395.73,-437.22"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M160.24,-468.2C216.03,-467.07 292.15,-462.67 357.76,-448.8 370.45,-446.12 383.93,-441.68 395.73,-437.22"/>
 <polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="396.59,-438.95 401.03,-435.18 395.2,-435.36 396.59,-438.95"/>
 <text text-anchor="middle" x="191" y="-471.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
@@ -1858,9 +1884,9 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- C7 -->
 <g id="node12" class="node">
 <title>C7</title>
-<path fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.5" d="M1126.95,-426.8C1126.95,-426.8 1051.95,-426.8 1051.95,-426.8 1045.95,-426.8 1039.95,-420.8 1039.95,-414.8 1039.95,-414.8 1039.95,-402.8 1039.95,-402.8 1039.95,-396.8 1045.95,-390.8 1051.95,-390.8 1051.95,-390.8 1126.95,-390.8 1126.95,-390.8 1132.95,-390.8 1138.95,-396.8 1138.95,-402.8 1138.95,-402.8 1138.95,-414.8 1138.95,-414.8 1138.95,-420.8 1132.95,-426.8 1126.95,-426.8"/>
-<text text-anchor="middle" x="1089.45" y="-411.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">C7 Global South</text>
-<text text-anchor="middle" x="1089.45" y="-401.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">capacity gains</text>
+<path fill="#f1e3c8" stroke="#9c6b1e" stroke-width="1.5" d="M1129.95,-426.8C1129.95,-426.8 1048.95,-426.8 1048.95,-426.8 1042.95,-426.8 1036.95,-420.8 1036.95,-414.8 1036.95,-414.8 1036.95,-402.8 1036.95,-402.8 1036.95,-396.8 1042.95,-390.8 1048.95,-390.8 1048.95,-390.8 1129.95,-390.8 1129.95,-390.8 1135.95,-390.8 1141.95,-396.8 1141.95,-402.8 1141.95,-402.8 1141.95,-414.8 1141.95,-414.8 1141.95,-420.8 1135.95,-426.8 1129.95,-426.8"/>
+<text text-anchor="middle" x="1089.45" y="-411.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">C7 Peer capacity</text>
+<text text-anchor="middle" x="1089.45" y="-401.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50" fill="#9c6b1e">gains</text>
 </g>
 <!-- X1 -->
 <g id="node13" class="node">
@@ -2068,8 +2094,8 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <!-- RG&#45;&gt;C7 -->
 <g id="edge40" class="edge">
 <title>RG&#45;&gt;C7</title>
-<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M467.76,-420.61C513.18,-417.98 593.33,-413.68 662.04,-411.8 795.74,-408.14 953.09,-408.15 1034.13,-408.48"/>
-<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="1034.33,-410.4 1039.83,-408.5 1034.34,-406.55 1034.33,-410.4"/>
+<path fill="none" stroke="#5a626b" stroke-width="0.9" d="M467.76,-420.61C513.18,-417.98 593.33,-413.68 662.04,-411.8 794.11,-408.19 949.27,-408.15 1031.14,-408.46"/>
+<polygon fill="#5a626b" stroke="#5a626b" stroke-width="0.9" points="1031.4,-410.39 1036.91,-408.49 1031.42,-406.54 1031.4,-410.39"/>
 <text text-anchor="middle" x="724.04" y="-415.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#2f7a4f">+</text>
 </g>
 <!-- SE&#45;&gt;C6 -->
@@ -2081,13 +2107,13 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </g>
 </g>
 </svg>
-</div>
-  <figcaption><b>Figure 6.</b> Multi-actor system diagram. Recommended means are coloured by the actor that owns them; M6 and criterion C7 (ochre) are introduced by the Global South partners; criterion C6 (green) is the socio-environmental and sovereignty bound carried through from Figure&nbsp;2. The accommodation-trap loop is retained from Figure&nbsp;3.
+</label>
+  <figcaption><b>Figure 6.</b> Multi-actor system diagram. Recommended means are coloured by the actor that owns them; M6 and criterion C7 (ochre) are introduced by the middle-power partners; criterion C6 (green) is the socio-environmental and sovereignty bound carried through from Figure&nbsp;2. The accommodation-trap loop is retained from Figure&nbsp;3.
   <div class="legend" style="margin-top:10px">
     <span><span class="sw steel"></span> Economic bloc &mdash; M1</span>
     <span><span class="sw teal"></span> Itamaraty &mdash; M2, M3</span>
     <span><span class="sw indigo"></span> Judiciary &mdash; M4</span>
-    <span><span class="sw ochre"></span> Global South partners &mdash; M6, C7</span>
+    <span><span class="sw ochre"></span> Middle-power partners &mdash; M6, C7</span>
     <span><span class="sw" style="background:#dcebe1;border-color:#2f6f4f"></span> Socio-environmental bound &mdash; C6</span>
   </div>
   </figcaption>
@@ -2097,21 +2123,40 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </section>
 
 <section id="s7">
-<h2><span class="num">7</span><span>Reflections</span></h2>
-<p>Placed on Mayer&rsquo;s hexagon of policy-analytic activities, this paper sits mainly in two corners: <em class="term">research and analyse</em>, in the system and actor models, and <em class="term">design and recommend</em>, in the scored bundle. It touches a third, <em class="term">clarify values and arguments</em>, wherever the scoring makes a contestable judgement explicit &mdash; the choice of focal objective above all. It does not attempt to <em class="term">mediate</em> or <em class="term">democratise</em>; those would require the partners in the room, not modelled on a page.</p>
+<h2><span class="num">7</span><span>From Brazil to a middle-power coalition</span></h2>
+<p>Brazil is one client. The same analysis runs for a different unit: a coalition of middle and supply-chain powers as the client itself, negotiating the global AI order together rather than each on its own. Most of the structure carries over. The fundamental objective is shared: agency over an AI-driven future without winning the frontier. The focal means survive almost unchanged: condition inbound capital on common terms (M1), lead and widen the coalition (M2), institutionalise it in a shared facility (M3), and hold collective market and regulatory power over the frontier vendors (M4). Autarky (M5) fails for the bloc as it fails for Brazil. The coalition is also where peer-learning and cooperation happen: a shared compute and data commons (M6), pooled safety research, and regulatory lessons traded across members rather than each learned the hard way.</p>
+
+<p>What changes is the actor map. The client is no longer one government but a set of them, each carrying the defection incentive the accommodation trap describes, plus a coordinating secretariat that has to be built rather than assumed. The great powers and the hyperscalers keep their roles. The members divide along the stack the introduction set out: compute and capital from some, energy, minerals and land from others, large consumer markets from a third.<sup class="ref"><a href="#r36">36</a></sup> The coalition&rsquo;s leverage is the sum of those stakes; its fragility is that each member can be offered a separate bilateral deal.</p>
+
+<p>The criteria carry over, with one of them turned outward. C6, the socio-environmental and sovereignty bound, becomes a shared standard the coalition has to hold &mdash; otherwise members compete each other&rsquo;s safeguards down, and a race to the bottom on environmental and labour terms becomes the coalition&rsquo;s version of the accommodation trap. This is a sketch, not the analysis. A proper treatment would name the members, score the bundle for the bloc rather than for Brazil, model the defection dynamics directly, and add the criteria that appear only at coalition level &mdash; burden-sharing, the seat of the secretariat, the rule for admitting members. That is the next paper; this one establishes the method on a single, concrete case first.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span><span>Reflections</span></h2>
+<p>Placed on Mayer&rsquo;s hexagon of policy-analytic activities,<sup class="ref"><a href="#r37">37</a></sup> this paper sits mainly in two corners: <em class="term">research and analyse</em>, in the system and actor models, and <em class="term">design and recommend</em>, in the scored bundle. It touches a third, <em class="term">clarify values and arguments</em>, wherever the scoring makes a contestable judgement explicit &mdash; the choice of focal objective above all. It does not attempt to <em class="term">mediate</em> or <em class="term">democratise</em>; those would require the partners in the room, not modelled on a page.</p>
 
 <p>The style is correspondingly the rational and the client-advice style. The analysis is laid out so its judgements can be checked and argued with, and it is addressed to a client with a decision to make. It is not a participatory exercise, and it should not be mistaken for one. The actor analysis is a model of interests, not a substitute for asking the actors.</p>
 
-<p>The recommendation: lead with leverage, not the frontier. Condition the capital (M1), build the coalition (M2), and institutionalise it in a facility on the model Brazil has just demonstrated it can build (M3). Hold the judicial and market lever over Big Tech (M4) in reserve, because its leverage is real and its retaliation cost is the highest on the board. Decline autarky (M5). Bound the whole bundle by Brazil&rsquo;s own commitments &mdash; the Plano Clima band, ILO&nbsp;169 consultation, the just transition &mdash; and stage it behind those safeguards rather than ahead of them. And resolve the internal incoherence the matrix exposes by passing the AI law with the regulator&rsquo;s mandate fixed, because until a statute exists the courts will keep setting policy, and that is precisely the conduct the great powers cite when they coerce.<sup class="ref"><a href="#r5">5</a>,<a href="#r19">19</a></sup></p>
+<p>The recommendation is a single package, conditioned and sequenced. The bracketed codes tie each item back to the analysis; the plain sentences stand on their own:</p>
+<ul class="tight">
+<li><b>Lead with leverage, not a frontier race.</b> Brazil cannot out-build the United States or China at the cutting edge, and should stop spending scarce public money trying. Its leverage is what it already holds: minerals, clean power, a large market, and a diplomatic network.</li>
+<li><b>Attach conditions to foreign investment (M1).</b> Trade access to that market, those minerals and that power for things that build domestic capacity: computing capacity kept in Brazil, data stored in-country, and real technology transfer, rather than investment that deepens dependence.</li>
+<li><b>Build a coalition, and bargain inside it rather than alone (M2).</b> Brazil should act as one member of a wider group of middle and supply-chain powers, so that a great power cannot pick countries off one at a time.</li>
+<li><b>Give the coalition an institution (M3).</b> Fund a standing facility modelled on Brazil&rsquo;s Tropical Forests Forever Facility (TFFF), so the coalition is held together by rules and money rather than communiqu&eacute;s.</li>
+<li><b>Keep regulatory and court power over Big Tech in reserve (M4).</b> It is real leverage, but it carries the highest retaliation cost of any option, so use it to bargain rather than as a standing posture.</li>
+<li><b>Do not try to go it alone (M5).</b> Full self-sufficiency is too slow and too costly without a domestic chip industry.</li>
+<li><b>Stay inside Brazil&rsquo;s own commitments.</b> Keep the strategy within the national climate targets, Indigenous consultation (ILO&nbsp;169) and just-transition promises, and stage it behind those safeguards rather than ahead of them.</li>
+<li><b>Pass the AI law and fix the regulator&rsquo;s mandate.</b> Until a statute exists the courts set technology policy by default &mdash; the same behaviour the great powers cite when they retaliate.<sup class="ref"><a href="#r5">5</a>,<a href="#r19">19</a></sup></li>
+</ul>
 
-<p>The limits are the method&rsquo;s usual ones, and they are real. The scores are qualitative and ordinal; they record direction and rough magnitude, not quantities, and they have not been weighted into a single ranking, which is deliberate &mdash; the weighting is the client&rsquo;s, not the analyst&rsquo;s. The causal diagram fixes signs that in reality are conditional, and the accommodation trap in particular depends on parameters this paper does not estimate: how fast coercion bites, how much the facility pays. The actor analysis is a snapshot of a system in motion: the AI law, the regulator&rsquo;s mandate, and the mineral deals were all unsettled as this was written.<sup class="ref"><a href="#r5">5</a>,<a href="#r10">10</a></sup> A fuller treatment would quantify the leverage indicator, model the defection dynamics, and test the recommendation against the actors&rsquo; own responses rather than against scenarios alone. The argument offered here is the prior step: a defensible account of why, for Brazil, leverage is the objective worth maximising, and a coalition the only way to hold it.</p>
+<p>The scores are qualitative and ordinal; they record direction and rough magnitude, not quantities, and they have not been weighted into a single ranking, which is deliberate &mdash; the weighting is the client&rsquo;s, not the analyst&rsquo;s. The causal diagram fixes signs that in reality are conditional, and the accommodation trap in particular depends on parameters this paper does not estimate: how fast coercion bites, how much the facility pays. The actor analysis is a snapshot of a system in motion: the AI law, the regulator&rsquo;s mandate, and the mineral deals were all unsettled as this was written.<sup class="ref"><a href="#r5">5</a>,<a href="#r10">10</a></sup> A fuller treatment would quantify the leverage indicator, model the defection dynamics, and test the recommendation against the actors&rsquo; own responses rather than against scenarios alone. The argument offered here is the prior step: a defensible account of why, for Brazil, leverage is the objective worth maximising, and a coalition the only way to hold it.</p>
 </section>
 
 <section id="refs">
 <h2><span class="num">&nbsp;</span><span>References</span></h2>
 <div class="refs">
 <ol>
-<li id="r1"><b>Arq Foundation.</b> Preparing Europe for Transformative AI. 2026. arq.foundation/research/preparing-europe-for-transformative-ai.</li>
+<li id="r1"><b>Arq Foundation (Arq Team).</b> Preparing Europe for Transformative AI: a tech-tree strategy for agency, resilience and flourishing. June 2026. <a href="https://www.arq.foundation/research/preparing-europe-for-transformative-ai">arq.foundation/research/preparing-europe-for-transformative-ai</a>.</li>
 <li id="r2"><b>Enserink, B., Hermans, L., Kwakkel, J., Thissen, W., Koppenjan, J., &amp; Bots, P.</b> Policy Analysis of Multi-Actor Systems. Lemma / Eleven International, The Hague, 2010.</li>
 <li id="r3"><b>MCTI.</b> Plano Brasileiro de Intelig&ecirc;ncia Artificial (PBIA) 2024&ndash;2028 &mdash; &ldquo;IA para o Bem de Todos&rdquo;; R$23.03&nbsp;bn; CCT Resolu&ccedil;&atilde;o n&ordm;&nbsp;4, Nov 2024.</li>
 <li id="r4"><b>EBIA.</b> Estrat&eacute;gia Brasileira de Intelig&ecirc;ncia Artificial, MCTI, 2021.</li>
@@ -2132,7 +2177,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <li id="r19"><b>Office of the U.S. Trade Representative / White House.</b> July 2025 tariff action on Brazil citing the STF ruling and PIX.</li>
 <li id="r20"><b>BNDES.</b> AI and datacentre investment fund announced for early 2026; BNDES&ndash;China Ex-Im Bank fund, Oct 2025.</li>
 <li id="r21"><b>Prosus / Dealroom.</b> The State of AI in Europe, 2026 (Europe &lt;5% of global AI compute).</li>
-<li id="r22"><b>CEBRI; Belfer Center.</b> Analyses of Brazilian &ldquo;active non-alignment&rdquo; and multi-alignment between Washington, Beijing, and the Global South, 2024&ndash;2025.</li>
+<li id="r22"><b>CEBRI; Belfer Center.</b> Analyses of Brazilian &ldquo;active non-alignment&rdquo; and multi-alignment between Washington, Beijing, and the developing world, 2024&ndash;2025.</li>
 <li id="r23"><b>Government of Brazil (Planejamento e Orçamento).</b> Plano Plurianual (PPA) 2024&ndash;2027, Lei 14.802/2024; three eixos, six priorities, 35 objectives.</li>
 <li id="r24"><b>MDIC / CNDI / ABDI.</b> Nova Indústria Brasil, 22 Jan 2024; six missions to 2033; Plano Mais Produção (R$300&nbsp;bn through 2026, BNDES/Finep/Embrapii).</li>
 <li id="r25"><b>MMA / Comitê Interministerial sobre Mudança do Clima.</b> Plano Clima (Plano Nacional sobre Mudança do Clima), approved Dec 2024, mitigation strategy Mar 2025; NDC: &minus;59 to &minus;67% by 2035, net-zero 2050.</li>
@@ -2146,6 +2191,9 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <li id="r33"><b>MME / EPE.</b> Combustível do Futuro (Lei 14.993/2024); PNE 2050/2055 and PDE 2035 (public consultation Feb 2026); ~88% renewable electricity matrix.</li>
 <li id="r34"><b>LCA 4intelligence, drawing on ILO and IBGE PNAD Contínua.</b> Estimated ~31.3&nbsp;million Brazilian jobs exposed to generative AI; total exposure 26.8% (2012) to 30.5% (2025), June 2025.</li>
 <li id="r35"><b>MGI / Serpro / Dataprev.</b> Nuvem de Governo (Nuvem Soberana) and the digital-sovereignty agenda; cloud-market concentration (US firms ~70% of the global market), 2025.</li>
+<li id="r36"><b>World Economic Forum (D. Elliott).</b> Middle powers: what are they and why do they matter? 26 Jan 2024. <a href="https://www.weforum.org/stories/2024/01/middle-powers-multilateralism-international-relations/">weforum.org/stories/2024/01/middle-powers-multilateralism-international-relations</a>. See also WEF, <i>Shaping Cooperation in a Fragmenting World</i> (2024).</li>
+<li id="r37"><b>Mayer, I. S., van Daalen, C. E., &amp; Bots, P. W. G.</b> Perspectives on policy analyses: a framework for understanding and design. <i>International Journal of Technology, Policy and Management</i>, 4(2), 2004 (the six policy-analytic activities, or &ldquo;hexagon&rdquo;).</li>
+<li id="r38"><b>Crawford, S. E. S., &amp; Ostrom, E.</b> A Grammar of Institutions. <i>American Political Science Review</i>, 89(3), 1995 (the ADICO syntax of institutional statements).</li>
 </ol>
 </div>
 </section>
@@ -2203,7 +2251,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </ul>
 
 <h3>A7 &middot; PBIA 2024&ndash;2028 &mdash; Plano Brasileiro de Inteligência Artificial</h3>
-<p class="appxmeta">MCTI &middot; July 2024 &middot; R$23.03&nbsp;bn, 54 initiatives &middot; &ldquo;IA para o Bem de Todos&rdquo;.</p>
+<p class="appxmeta">MCTI &middot; July 2024 &middot; R$23.03&nbsp;bn, 54 initiatives &middot; &ldquo;IA para o Bem de Todos&rdquo;; successor to the 2021 EBIA.<sup class="ref"><a href="#r4">4</a></sup></p>
 <ul class="tight">
 <li><b>Axis 1 &mdash; Infraestrutura e Desenvolvimento de IA</b> (R$5.79&nbsp;bn): Santos Dumont upgrade, renewable-powered datacentres, Portuguese-language models.</li>
 <li><b>Axis 2 &mdash; Difusão, Formação e Capacitação</b> (R$1.15&nbsp;bn): skills and talent, including marginalized groups.</li>
@@ -2247,7 +2295,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 <h3>A12 &middot; Foreign policy</h3>
 <p class="appxmeta">Itamaraty / Presidency &middot; active non-alignment.</p>
 <ul class="tight">
-<li><b>Posture:</b> não-alinhamento ativo and strategic autonomy; South-South cooperation; reform of global governance; multipolarity.</li>
+<li><b>Posture:</b> não-alinhamento ativo and strategic autonomy;<sup class="ref"><a href="#r22">22</a></sup> South-South cooperation; reform of global governance; multipolarity.</li>
 <li><b>Platforms:</b> G20 presidency (2024, Global Alliance Against Hunger and Poverty); BRICS presidency (2025); COP30 in Belém (2025), the &ldquo;implementation COP&rdquo; (Belém Package / Global Mutirão).</li>
 <li><b>Signature deliverable:</b> the TFFF &mdash; US$4/ha of standing tropical forest, &ge;20% earmarked for Indigenous Peoples and Local Communities; &gt;US$6.7&nbsp;bn announced and 66-country Launch Declaration by 22 Nov 2025.</li>
 </ul>
@@ -2256,7 +2304,7 @@ hr.thin{border:none;border-top:1px solid var(--line);margin:34px 0}
 </main>
 
 <footer class="col">
-<p>Working paper, prepared as an independent policy analysis. Method after Enserink et&nbsp;al. (2010).<sup class="ref"><a href="#r2">2</a></sup> The framing question is adapted from Arq Foundation (2026): how its European argument applies to a Global South middle power.<sup class="ref"><a href="#r1">1</a></sup> Figures are the author&rsquo;s own. Several underlying facts (the AI law, the ANPD mandate, the Serra Verde transaction) remained unsettled at the time of writing and should be checked against current sources.</p>
+<p>Working paper, prepared as an independent policy analysis. Method after Enserink et&nbsp;al. (2010).<sup class="ref"><a href="#r2">2</a></sup> The framing question is adapted from Arq Foundation (2026): how its European argument applies to a middle power outside the frontier.<sup class="ref"><a href="#r1">1</a></sup> Figures are the author&rsquo;s own. Several underlying facts (the AI law, the ANPD mandate, the Serra Verde transaction) remained unsettled at the time of writing and should be checked against current sources.</p>
 </footer>
 
 </div>
