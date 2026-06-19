@@ -9,11 +9,18 @@ Lacerda Arpini").
 ## Build & deploy
 
 ```bash
-pip install -r requirements.txt        # cairosvg; plus system graphviz (`dot`)
-python build.py                        # renders figures, inlines them, writes index.html
-python -m http.server 8000             # preview at http://localhost:8000
+brew install graphviz                   # system `dot` (fig1-4,6); arm64 needs Homebrew
+python3 -m venv .venv                   # use a venv with Homebrew's python, NOT system python
+.venv/bin/pip install -r requirements.txt   # cairosvg
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/python build.py   # render + inline -> index.html
+.venv/bin/python -m http.server 8000    # preview at http://localhost:8000  (or: open index.html)
 git add -A && git commit -m "..." && git push   # GitHub Pages serves index.html from root
 ```
+
+On Apple-silicon macOS the `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` prefix is
+**required**: cairosvg's cairocffi loads libcairo via `dlopen`, and macOS SIP strips
+`DYLD_*` from the system `/usr/bin/python3`, so cairo is only found when (a) you use a
+non-system (Homebrew) python and (b) point it at the brew lib dir. Hence the venv.
 
 `build.py` is the only build step. Editing `index.html` by hand is pointless — it is a
 generated file and the next `python build.py` overwrites it. **Edit `template.html` (prose,
